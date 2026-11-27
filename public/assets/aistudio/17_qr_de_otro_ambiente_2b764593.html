@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;background-color:#F3F6FA;}body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "on-primary-container": "#b3ceff", "outline-variant": "#c2c6d3", "outline": "#727782", "on-tertiary-container": "#ffc097", "inverse-on-surface": "#f0f0f7", "on-error": "#ffffff", "on-background": "#191c20", "primary-fixed": "#d5e3ff", "surface-container-lowest": "#ffffff", "primary-container": "#1557a0", "on-secondary-fixed-variant": "#00522e", "surface-muted": "#EBF1F8", "error-border": "#DC2626", "border-focus": "#1557A0", "warning-surface": "#FFF5E5", "on-error-container": "#93000a", "background": "#f9f9ff", "secondary": "#006d3f", "info-text": "#0C3B70", "on-surface-variant": "#424751", "tertiary-container": "#8b4300", "on-surface": "#191c20", "on-primary-fixed": "#001b3c", "on-tertiary-fixed-variant": "#733600", "primary-tint": "#E8F2FF", "secondary-fixed-dim": "#5ede96", "on-tertiary-fixed": "#311300", "primary-hover": "#0E3D73", "primary-tint-hover": "#D4E6FF", "success-border": "#18A967", "success-surface": "#E6F8F0", "text-primary": "#0A1E38", "background-app": "#F3F6FA", "surface-bright": "#f9f9ff", "success-text": "#0C6B40", "text-muted": "#5C708A", "surface": "#f9f9ff", "primary": "#00407c", "on-secondary-container": "#007443", "surface-container-low": "#f3f3fa", "primary-fixed-dim": "#a7c8ff", "text-on-primary": "#FFFFFF", "inverse-surface": "#2e3036", "tertiary": "#683000", "on-secondary-fixed": "#002110", "error-surface": "#FDE8E8", "secondary-container": "#7cfbb0", "info-surface": "#E8F2FF", "surface-tint": "#215fa8", "error-text": "#8F1D1D", "inverse-primary": "#a7c8ff", "surface-dim": "#d9dae0", "border-subtle": "#D3DFEE", "on-tertiary": "#ffffff", "on-primary-fixed-variant": "#004689", "warning-border": "#D97706", "tertiary-fixed-dim": "#ffb688", "tertiary-fixed": "#ffdbc7", "surface-card": "#FFFFFF", "warning-text": "#7A3F00", "text-secondary": "#364B66", "error": "#ba1a1a", "secondary-fixed": "#7cfbb0", "info-border": "#1557A0", "text-on-tint": "#0C3B70", "on-secondary": "#ffffff", "error-container": "#ffdad6", "on-primary": "#ffffff", "surface-container-highest": "#e1e2e9", "surface-container": "#ededf4", "surface-container-high": "#e7e8ee", "surface-variant": "#e1e2e9" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "margin": "1rem", "space-md": "0.75rem", "gutter": "1rem", "space-lg": "1rem", "space-xl": "1.5rem", "space-sm": "0.5rem", "space-xs": "0.25rem" }, fontFamily: { "caption": ["Inter"], "body-lg": ["Inter"], "body-md": ["Inter"], "display-time": ["Inter"], "label-md": ["Inter"], "headline-sm": ["Inter"], "headline-lg": ["Inter"], "body-sm": ["Inter"], "headline-md": ["Inter"] }, fontSize: { "caption": ["11px", { lineHeight: "14px", letterSpacing: "0.03em", fontWeight: "600" }], "body-lg": ["15px", { lineHeight: "20px", fontWeight: "500" }], "body-md": ["15px", { lineHeight: "20px", fontWeight: "400" }], "display-time": ["36px", { lineHeight: "40px", letterSpacing: "-0.02em", fontWeight: "700" }], "label-md": ["13px", { lineHeight: "18px", fontWeight: "500" }], "headline-sm": ["16px", { lineHeight: "22px", fontWeight: "600" }], "headline-lg": ["22px", { lineHeight: "28px", letterSpacing: "-0.01em", fontWeight: "700" }], "body-sm": ["13px", { lineHeight: "18px", fontWeight: "400" }], "headline-md": ["18px", { lineHeight: "24px", fontWeight: "600" }] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-background-app text-text-primary flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 bg-surface-card/95 backdrop-blur-xl pt-safe shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-6 px-margin flex items-center justify-between text-text-muted text-[11px] font-semibold select-none"><span>15:04</span><div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[14px]">signal_cellular_alt</span><span class="material-symbols-outlined text-[14px]">wifi</span><span class="material-symbols-outlined text-[15px]">battery_full</span></div></div><div class="h-14 px-margin flex items-center justify-between"><div class="flex items-center gap-2 min-w-[76px]"><div class="h-8 px-2 bg-primary-container text-text-on-primary rounded flex items-center justify-center font-bold text-[12px] tracking-wide">CUPO</div><span class="text-[11px] font-bold text-text-muted uppercase tracking-tight">PUCP</span></div><div class="flex-1 flex flex-col items-center justify-center px-space-xs text-center"><h1 class="font-headline-md text-headline-md text-text-primary leading-tight truncate">Escanear</h1><span class="font-caption text-caption text-text-muted leading-none mt-0.5 tracking-wider uppercase">Dato de demostración</span></div><div class="min-w-[76px] flex justify-end"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-20 pb-20 bg-background-app"><div class="flex flex-col w-full px-margin pb-space-xl">
+<!-- Status Chip: Flow Progress -->
+<div class="flex justify-center mb-space-md">
+<div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary-tint text-primary-container shadow-sm">
+<span class="material-symbols-outlined text-[16px]">navigation</span>
+<span class="font-caption text-caption tracking-normal">Etapa 4 de 6 · Confirmación de llegada</span>
+</div>
+</div>
+<!-- Reservation Context Card -->
+<div class="w-full bg-surface-card rounded-xl shadow-sm p-space-lg mb-space-lg flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary-container text-[18px]">bookmark</span>
+<span class="font-caption text-caption text-text-muted uppercase tracking-wider">Tu reserva activa</span>
+</div>
+<!-- Tolerance badge -->
+<div class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-warning-surface text-warning-text">
+<span class="material-symbols-outlined text-[14px]">timer</span>
+<span class="font-caption text-caption font-semibold">Quedan 6 min</span>
+</div>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-text-primary">Cubículo 4 · Edificio CIA (Piso 2)</span>
+<div class="flex items-center gap-2 mt-1 text-text-secondary">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-text-muted">schedule</span>
+<span class="font-body-sm text-body-sm">Hoy 15:00 a 17:00</span>
+</div>
+<span class="text-text-muted">•</span>
+<div class="flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-warning-border"></span>
+<span class="font-body-sm text-body-sm font-medium">Esperando check-in</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Main Alert & Error Card (E-28) -->
+<div class="w-full bg-surface-card rounded-xl shadow-md p-space-xl flex flex-col items-center text-center">
+<!-- Feedback Icon Badge -->
+<div class="relative w-16 h-16 rounded-full bg-warning-surface flex items-center justify-center mb-space-lg shadow-sm">
+<span class="material-symbols-outlined text-[34px] text-warning-border" style="font-variation-settings: 'FILL' 1;">qr_code_scanner</span>
+<div class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-error flex items-center justify-center text-on-error shadow-sm">
+<span class="material-symbols-outlined text-[14px] font-bold">close</span>
+</div>
+</div>
+<!-- Verbatim Error Title -->
+<h2 class="font-headline-lg text-headline-lg text-text-primary mb-space-xs">
+      Ese QR es del Cubículo 6
+    </h2>
+<!-- Verbatim Spatial Guidance Text -->
+<p class="font-body-md text-body-md text-text-secondary mb-space-lg max-w-xs leading-relaxed">
+      Tu reserva es en el Cubículo 4, el segundo a la izquierda del pasillo del piso 2.
+    </p>
+<!-- Schematic Hallway Orientation Block -->
+<div class="w-full bg-primary-tint rounded-xl p-space-md mb-space-xl text-left">
+<div class="flex items-center justify-between mb-space-sm pb-space-xs">
+<div class="flex items-center gap-1.5 text-primary-container">
+<span class="material-symbols-outlined text-[18px]">explore</span>
+<span class="font-label-md text-label-md font-semibold">Orientación en pasillo</span>
+</div>
+<span class="font-caption text-caption text-text-muted uppercase">Piso 2 · Pabellón CIA</span>
+</div>
+<!-- Corridor Mini Diagram -->
+<div class="w-full bg-surface-card rounded-lg p-space-sm shadow-sm flex flex-col gap-2">
+<div class="flex items-center justify-between text-[11px] font-semibold text-text-muted px-1">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">arrow_back</span>
+            Hacia escaleras
+          </span>
+<span class="flex items-center gap-1">
+            Ventanal norte
+            <span class="material-symbols-outlined text-[13px]">arrow_forward</span>
+</span>
+</div>
+<!-- Cubicle Layout Row -->
+<div class="grid grid-cols-4 gap-1.5 py-1">
+<!-- Cubicle 2 -->
+<div class="flex flex-col items-center justify-center py-2 px-1 rounded bg-surface-muted opacity-60">
+<span class="font-caption text-caption text-text-muted">C-02</span>
+<span class="text-[9px] text-text-muted">Ocupado</span>
+</div>
+<!-- Target: Cubicle 4 -->
+<div class="relative flex flex-col items-center justify-center py-2 px-1 rounded bg-primary-container text-text-on-primary shadow-sm">
+<div class="absolute -top-2 flex items-center justify-center bg-secondary-fixed text-on-secondary-fixed-variant px-1 rounded-full text-[9px] font-bold shadow-xs">
+              AQUÍ
+            </div>
+<span class="font-caption text-caption font-bold">C-04</span>
+<span class="text-[9px] text-primary-fixed">Tu sitio</span>
+</div>
+<!-- Cubicle 5 -->
+<div class="flex flex-col items-center justify-center py-2 px-1 rounded bg-surface-muted opacity-60">
+<span class="font-caption text-caption text-text-muted">C-05</span>
+<span class="text-[9px] text-text-muted">Libre</span>
+</div>
+<!-- Scanned: Cubicle 6 -->
+<div class="relative flex flex-col items-center justify-center py-2 px-1 rounded bg-error-surface text-error-text shadow-sm">
+<div class="absolute -top-2 flex items-center justify-center bg-error text-on-error px-1 rounded-full text-[9px] font-bold shadow-xs">
+              ESCANEADO
+            </div>
+<span class="font-caption text-caption font-bold">C-06</span>
+<span class="text-[9px] text-error-text font-medium">Incorrecto</span>
+</div>
+</div>
+<!-- Walking Guidance Badge -->
+<div class="flex items-center justify-center gap-1.5 pt-1 text-primary-container">
+<span class="material-symbols-outlined text-[16px]">turn_left</span>
+<span class="font-caption text-caption font-semibold">Camina 2 puertas a la izquierda desde tu posición actual</span>
+</div>
+</div>
+</div>
+<!-- Primary Action: Rescan -->
+<button class="w-full h-12 min-h-[48px] bg-primary-container active:bg-primary-hover text-text-on-primary rounded-xl font-label-md text-label-md flex items-center justify-center gap-2 shadow-sm transition-colors" onclick="handleRescan()" type="button">
+<span class="material-symbols-outlined text-[20px]">qr_code_scanner</span>
+<span>Volver a escanear</span>
+</button>
+<!-- Secondary Accessibility Option: Manual Code -->
+<button class="mt-space-md min-h-[44px] flex items-center justify-center px-space-md text-text-secondary hover:text-primary-container transition-colors" onclick="openManualCodeSheet()" type="button">
+<span class="font-body-sm text-body-sm underline decoration-outline-variant underline-offset-4">¿El código QR está dañado o no se lee?</span>
+</button>
+</div>
+<!-- Manual Code Fallback Container (Hidden by default, shown via interaction) -->
+<div class="w-full bg-surface-card rounded-xl shadow-sm p-space-lg mt-space-md hidden flex-col gap-space-sm" id="manual-code-box">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm text-text-primary">Código manual de acceso</span>
+<button class="min-w-[44px] min-h-[44px] flex items-center justify-end text-text-muted hover:text-text-primary" onclick="closeManualCodeSheet()" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary">
+      Ingresa el código alfanumérico visible en el marco de la puerta del Cubículo 4:
+    </p>
+<div class="flex items-center gap-2 mt-1">
+<div class="flex-1 h-12 bg-surface-muted rounded-lg flex items-center justify-center px-4">
+<span class="font-display-time text-[20px] tracking-widest text-text-primary uppercase select-all">CIA2-C04</span>
+</div>
+<button class="h-12 min-h-[48px] px-space-lg bg-primary-container text-text-on-primary rounded-lg font-label-md text-label-md flex items-center justify-center font-semibold" onclick="confirmManualCheckIn()" type="button">
+        Validar
+      </button>
+</div>
+</div>
+<!-- Mandatory Demographic / Prototype Footer -->
+<div class="flex items-center justify-center mt-space-xl py-space-sm">
+<span class="font-caption text-caption text-text-muted tracking-wider uppercase">Dato de demostración</span>
+</div>
+</div>
+<script>
+  function handleRescan() {
+    const btn = event.currentTarget;
+    btn.classList.add('opacity-80', 'scale-[0.98]');
+    setTimeout(() => {
+      btn.classList.remove('opacity-80', 'scale-[0.98]');
+      // Feedback or transition back to active viewfinder
+      const feedback = document.createElement('div');
+      feedback.className = 'fixed top-20 left-1/2 -translate-x-1/2 bg-text-primary text-text-on-primary px-4 py-2 rounded-full text-caption flex items-center gap-2 shadow-lg z-50';
+      feedback.innerHTML = '<span class="material-symbols-outlined text-[16px]">videocam</span> Abriendo cámara para Cubículo 4...';
+      document.body.appendChild(feedback);
+      setTimeout(() => feedback.remove(), 2200);
+    }, 150);
+  }
+
+  function openManualCodeSheet() {
+    const box = document.getElementById('manual-code-box');
+    if (box) {
+      box.classList.remove('hidden');
+      box.classList.add('flex');
+      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }
+
+  function closeManualCodeSheet() {
+    const box = document.getElementById('manual-code-box');
+    if (box) {
+      box.classList.add('hidden');
+      box.classList.remove('flex');
+    }
+  }
+
+  function confirmManualCheckIn() {
+    const confirmToast = document.createElement('div');
+    confirmToast.className = 'fixed top-20 left-1/2 -translate-x-1/2 bg-success-surface text-success-text px-4 py-2.5 rounded-full text-caption flex items-center gap-2 shadow-lg z-50 font-semibold';
+    confirmToast.innerHTML = '<span class="material-symbols-outlined text-[16px] text-success-text">check_circle</span> Check-in registrado en Cubículo 4';
+    document.body.appendChild(confirmToast);
+    setTimeout(() => {
+      confirmToast.remove();
+      closeManualCodeSheet();
+    }, 2400);
+  }
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface-card/95 backdrop-blur-xl shadow-[0_-1px_8px_rgba(0,0,0,0.04)]" data-active-classes="text-primary-container font-semibold after:content-[''] after:absolute after:top-0 after:left-3 after:right-3 after:h-0.5 after:bg-primary-container"><div class="flex items-stretch justify-around h-16"><a class="relative flex flex-col items-center justify-center flex-1 min-w-[44px] min-h-[44px] text-text-muted hover:text-text-primary transition-colors" data-path="buscar" href="#"><span class="material-symbols-outlined text-[22px]">search</span><span class="font-caption text-caption mt-1">Buscar</span></a><a class="relative flex flex-col items-center justify-center flex-1 min-w-[44px] min-h-[44px] text-text-muted hover:text-text-primary transition-colors" data-path="mis-reservas" href="#"><span class="material-symbols-outlined text-[22px]">event_seat</span><span class="font-caption text-caption mt-1">Mis reservas</span></a><a aria-current="page" class="relative flex flex-col items-center justify-center flex-1 min-w-[44px] min-h-[44px] transition-colors text-primary-container font-semibold after:content-[''] after:absolute after:top-0 after:left-3 after:right-3 after:h-0.5 after:bg-primary-container" data-path="escanear" href="#"><span class="material-symbols-outlined text-[22px]">qr_code_scanner</span><span class="font-caption text-caption mt-1">Escanear</span></a><a class="relative flex flex-col items-center justify-center flex-1 min-w-[44px] min-h-[44px] text-text-muted hover:text-text-primary transition-colors" data-path="mi-uso" href="#"><span class="material-symbols-outlined text-[22px]">history_toggle_off</span><span class="font-caption text-caption mt-1">Mi uso</span></a></div></nav></body></html>

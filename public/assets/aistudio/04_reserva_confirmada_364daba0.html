@@ -1,0 +1,197 @@
+<!DOCTYPE html><html lang="es"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>CUPO - Etapa 2 de 6 · Búsqueda de ambiente</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            pucp: {
+              DEFAULT: '#1557A0',
+              dark: '#0E3E75',
+              light: '#E8F2FF',
+              subtle: '#F3F6FA',
+              border: '#D3DFEE',
+              textMuted: '#5C708A',
+              textPrimary: '#1E293B',
+            },
+            status: {
+              freeBg: '#E6F8F0',
+              freeText: '#0C6B40',
+              reservedBg: '#FFF7E6',
+              reservedText: '#B25E09',
+              occupiedBg: '#F1F5F9',
+              occupiedText: '#64748B',
+            }
+          },
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="custom-scrollbars-and-reset">
+    /* Ocultar barra de scroll para emular app nativa en vista móvil */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<meta content="web_standard" name="shell-type">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"></head>
+<body class="bg-slate-900 min-h-screen flex items-center justify-center p-0 sm:p-4 text-pucp-textPrimary antialiased selection:bg-pucp selection:text-white">
+<!-- BEGIN: MobileDeviceContainer -->
+<!-- Contenedor exterior que simula las proporciones de un iPhone / Mobile iOS de alta densidad -->
+<main class="w-full max-w-[412px] h-[100dvh] sm:h-[870px] bg-pucp-subtle sm:rounded-[40px] shadow-2xl overflow-hidden flex flex-col relative border border-slate-700/30"><div class="flex flex-col w-full text-text-primary">
+<!-- BEGIN: Mobile Status Bar -->
+<header class="w-full flex items-center justify-between px-6 pt-3 pb-2 text-text-primary bg-surface-card select-none">
+<span class="font-label-md text-label-md font-semibold tracking-tight">14:32</span>
+<div class="flex items-center gap-1.5 text-text-primary">
+<span class="material-symbols-outlined text-[18px]">signal_cellular_4_bar</span>
+<span class="material-symbols-outlined text-[18px]">wifi</span>
+<span class="material-symbols-outlined text-[20px] rotate-90">battery_full</span>
+</div>
+</header>
+<!-- END: Mobile Status Bar -->
+<!-- BEGIN: Top Navigation Bar -->
+<nav class="w-full bg-surface-card px-4 py-2.5 flex items-center justify-between shadow-sm relative z-10">
+<!-- Brand / Isotype -->
+<div class="flex items-center gap-1.5 min-w-[70px]">
+<div class="bg-primary px-2 py-0.5 rounded flex items-center justify-center shadow-sm">
+<span class="font-caption text-caption text-text-on-primary font-bold tracking-wider">CUPO</span>
+</div>
+<span class="font-caption text-caption text-text-muted font-bold tracking-tight">PUCP</span>
+</div>
+<!-- Center Title -->
+<div class="text-center flex-1 px-2">
+<h1 class="font-headline-sm text-headline-sm text-text-primary tracking-tight">Reserva confirmada</h1>
+</div>
+<!-- Persistent Watermark Badge -->
+<div class="min-w-[70px] flex items-center justify-end gap-2"><span class="font-caption text-caption text-text-muted bg-surface-muted px-2 py-0.5 rounded-full whitespace-nowrap">Demo</span><div class="w-8 h-8 rounded-full bg-surface-muted flex items-center justify-center text-primary"><span class="material-symbols-outlined text-[20px]">account_circle</span></div></div>
+</nav>
+<!-- END: Top Navigation Bar -->
+<!-- BEGIN: Scrollable Content Canvas -->
+<div class="flex flex-col px-4 pt-3.5 pb-6 gap-3.5 overflow-y-auto">
+<!-- Step Stage Chip Indicator -->
+<div class="flex justify-center">
+<div class="inline-flex items-center gap-1.5 bg-primary-tint px-3 py-1 rounded-full shadow-sm">
+<span class="material-symbols-outlined text-[16px] text-info-text">timeline</span>
+<span class="font-label-md text-label-md text-info-text font-semibold">Etapa 3 de 6 · Integrantes y reserva</span>
+</div>
+</div>
+<!-- Main Confirmation Card -->
+<section class="bg-surface-card rounded-xl p-5 shadow-md flex flex-col items-center text-center relative overflow-hidden">
+<!-- Decorative Atmospheric Glow Circle -->
+<div class="w-20 h-20 rounded-full bg-success-surface flex items-center justify-center mb-3 relative">
+<span class="material-symbols-outlined text-success-text text-5xl" style="font-variation-settings: 'FILL' 1;">
+          check_circle
+        </span>
+</div>
+<!-- Main Headline -->
+<h2 class="font-headline-lg text-headline-lg text-text-primary mb-2 tracking-tight">
+        Tu reserva está confirmada
+      </h2>
+<!-- Booking Space Metadata Summary Pill -->
+<div class="w-full bg-surface-muted rounded-lg p-3 mb-4 flex flex-col gap-1.5 text-left">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">meeting_room</span>
+<span class="font-body-lg text-body-lg font-semibold text-text-primary">Cubículo 4 · CIA · Piso 2</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">schedule</span>
+<span class="font-body-md text-body-md text-text-secondary">Hoy 15:00 a 17:00 (2 horas)</span>
+</div>
+</div>
+<!-- Campus Image Context -->
+<div class="w-full h-24 rounded-lg overflow-hidden relative mb-4 shadow-sm">
+<img class="w-full h-full object-cover" data-alt="Modern university library study cubicle at PUCP campus with natural sunlight through floor-to-ceiling glass windows, wooden ergonomic study desks, blue acoustic modular panels, and silent academic atmosphere in hyper-realistic architectural photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAyVK_etrrX6vLsQgxosjr2v2sb_3HDC8gbysk6_-8kxW_hXmbO8kBiaqbDsoxwFgNjWYwWTuScNa_mQvnRYUUEFsagFqV3_LyeyPaEniZhy6y8FTPzhwCmn1N9m6zU4oOhCBCtCIAByRGbknNCivt3nijt-c165CraqsF9APkm-QvBpjjSmqJh8ZAdgrUfsHGrYGt3a3W6Q_5iR2LgDuihpFkFxMbU8muXvIWfQMI">
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent flex items-end p-2.5">
+<span class="font-caption text-caption text-text-on-primary font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">pin_drop</span> Complejo de Innovación Académica (CIA)
+          </span>
+</div>
+</div>
+<!-- Business Rule / Check-in Tolerance Alert Banner -->
+<div class="w-full bg-warning-surface rounded-lg p-3 text-left flex items-start gap-2.5 shadow-sm">
+<span class="material-symbols-outlined text-warning-text text-[22px] mt-0.5 shrink-0" style="font-variation-settings: 'FILL' 1;">
+          alarm_on
+        </span>
+<div class="flex flex-col gap-1">
+<span class="font-label-md text-label-md font-semibold text-warning-text uppercase tracking-wider">
+            Ventana de tolerancia
+          </span>
+<p class="font-body-sm text-body-sm text-warning-text leading-snug">
+            Al llegar, haz check-in entre <strong class="font-bold text-text-primary">15:00</strong> y <strong class="font-bold text-text-primary">15:10</strong> escaneando el QR de la puerta. Si no lo haces, la reserva se anula a las <strong class="font-bold text-text-primary">15:10</strong> y no se descuentan horas.
+          </p>
+</div>
+</div>
+</section>
+<!-- Quota Impact Feedback Card -->
+<div class="bg-surface-card rounded-xl p-3.5 shadow-sm flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-9 h-9 rounded-full bg-primary-tint flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-[20px]">timelapse</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-medium text-text-primary">Tu cuota diaria</span>
+<span class="font-caption text-caption text-text-muted">2 h reservadas de 2 h máx. hoy</span>
+</div>
+</div>
+<span class="font-caption text-caption text-success-text bg-success-surface px-2.5 py-1 rounded-full font-semibold">
+        Cupo al día
+      </span>
+</div>
+<!-- Action Buttons Block -->
+<div class="flex flex-col gap-2.5 pt-1">
+<!-- Primary Action -->
+<button class="w-full h-12 min-h-[48px] bg-primary active:bg-primary-hover text-text-on-primary font-body-lg text-body-lg font-semibold rounded-xl flex items-center justify-center gap-2 shadow-sm transition-colors duration-150 cursor-pointer" type="button">
+<span class="material-symbols-outlined text-[20px]">calendar_month</span>
+        Ver en Mis reservas
+      </button>
+<!-- Secondary Action -->
+<button class="w-full h-12 min-h-[48px] bg-primary-tint active:bg-primary-hover text-primary font-body-lg text-body-lg font-semibold rounded-xl flex items-center justify-center gap-2 border border-slate-700/30 transition-colors duration-150 cursor-pointer" type="button"><span class="material-symbols-outlined text-[20px]">search</span>Volver a buscar</button>
+</div>
+<!-- Footer Watermark Disclaimer -->
+<div class="text-center pt-1 pb-1">
+<p class="font-caption text-caption text-text-muted">
+        CUPO · Sistema Institucional PUCP · Dato de demostración
+      </p>
+</div>
+</div>
+<!-- END: Scrollable Content Canvas -->
+<!-- BEGIN: Bottom Tab Navigation Bar (64px standard height) -->
+<footer class="w-full h-16 bg-surface-card shadow-lg flex items-center justify-around px-2 z-20 shrink-0">
+<!-- Tab 1: Buscar (ACTIVE) -->
+<button class="flex flex-col items-center justify-center w-full h-full min-w-[44px] min-h-[44px] text-primary relative" type="button">
+<div class="absolute top-0 w-10 h-0.5 bg-primary rounded-full"></div>
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">search</span>
+<span class="font-caption text-caption font-bold mt-0.5">Buscar</span>
+</button>
+<!-- Tab 2: Mis reservas (Inactive) -->
+<button class="flex flex-col items-center justify-center w-full h-full min-w-[44px] min-h-[44px] text-text-muted hover:text-text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[24px]">bookmark</span>
+<span class="font-caption text-caption font-medium mt-0.5">Mis reservas</span>
+</button>
+<!-- Tab 3: Escanear (Inactive) -->
+<button class="flex flex-col items-center justify-center w-full h-full min-w-[44px] min-h-[44px] text-text-muted hover:text-text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[24px]">qr_code_scanner</span>
+<span class="font-caption text-caption font-medium mt-0.5">Escanear</span>
+</button>
+<!-- Tab 4: Mi uso (Inactive) -->
+<button class="flex flex-col items-center justify-center w-full h-full min-w-[44px] min-h-[44px] text-text-muted hover:text-text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[24px]">bar_chart</span>
+<span class="font-caption text-caption font-medium mt-0.5">Mi uso</span>
+</button>
+</footer>
+<!-- END: Bottom Tab Navigation Bar -->
+</div></main>
+<!-- END: MobileDeviceContainer -->
+
+
+</body></html>

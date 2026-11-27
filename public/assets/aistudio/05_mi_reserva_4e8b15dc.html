@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;background-color:#F3F6FA;}body{overscroll-behavior:none;font-family:'Inter',sans-serif;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: 'class', theme: { extend: { colors: { 'surface-container-high': '#e7e8ee', 'outline-variant': '#c2c6d3', 'on-tertiary-container': '#ffc097', 'text-on-primary': '#FFFFFF', 'on-error-container': '#93000a', 'text-on-tint': '#0C3B70', 'warning-border': '#D97706', 'tertiary-fixed-dim': '#ffb688', 'error-text': '#8F1D1D', 'info-text': '#0C3B70', 'error': '#ba1a1a', 'on-background': '#191c20', 'outline': '#727782', 'primary-fixed': '#d5e3ff', 'surface-container': '#ededf4', 'warning-surface': '#FFF5E5', 'surface-container-low': '#f3f3fa', 'on-primary-container': '#b3ceff', 'surface': '#f9f9ff', 'on-secondary': '#ffffff', 'on-surface-variant': '#424751', 'success-text': '#0C6B40', 'surface-container-lowest': '#ffffff', 'inverse-on-surface': '#f0f0f7', 'secondary': '#006d3f', 'border-subtle': '#D3DFEE', 'background': '#f9f9ff', 'on-surface': '#191c20', 'success-border': '#18A967', 'tertiary-fixed': '#ffdbc7', 'info-border': '#1557A0', 'secondary-fixed-dim': '#5ede96', 'surface-card': '#FFFFFF', 'secondary-container': '#7cfbb0', 'on-error': '#ffffff', 'on-primary-fixed': '#001b3c', 'info-surface': '#E8F2FF', 'tertiary': '#683000', 'primary-hover': '#0E3D73', 'primary-tint-hover': '#D4E6FF', 'text-muted': '#5C708A', 'background-app': '#F3F6FA', 'border-focus': '#1557A0', 'inverse-primary': '#a7c8ff', 'on-secondary-container': '#007443', 'primary': '#00407c', 'warning-text': '#7A3F00', 'tertiary-container': '#8b4300', 'on-primary': '#ffffff', 'surface-variant': '#e1e2e9', 'primary-fixed-dim': '#a7c8ff', 'text-secondary': '#364B66', 'surface-muted': '#EBF1F8', 'error-container': '#ffdad6', 'on-secondary-fixed-variant': '#00522e', 'on-tertiary': '#ffffff', 'error-border': '#DC2626', 'on-primary-fixed-variant': '#004689', 'secondary-fixed': '#7cfbb0', 'on-secondary-fixed': '#002110', 'surface-tint': '#215fa8', 'inverse-surface': '#2e3036', 'surface-dim': '#d9dae0', 'error-surface': '#FDE8E8', 'text-primary': '#0A1E38', 'surface-bright': '#f9f9ff', 'on-tertiary-fixed': '#311300', 'success-surface': '#E6F8F0', 'surface-container-highest': '#e1e2e9', 'primary-tint': '#E8F2FF', 'on-tertiary-fixed-variant': '#733600', 'primary-container': '#1557a0' }, borderRadius: { 'DEFAULT': '0.25rem', 'lg': '0.5rem', 'xl': '0.75rem', 'full': '9999px' }, spacing: { 'margin': '1rem', 'space-md': '0.75rem', 'gutter': '1rem', 'space-xl': '1.5rem', 'space-sm': '0.5rem', 'space-lg': '1rem', 'space-xs': '0.25rem' }, fontFamily: { 'label-md': ['Inter'], 'caption': ['Inter'], 'body-md': ['Inter'], 'body-lg': ['Inter'], 'headline-sm': ['Inter'], 'display-time': ['Inter'], 'headline-md': ['Inter'], 'body-sm': ['Inter'], 'headline-lg': ['Inter'] }, fontSize: { 'label-md': ['13px', { lineHeight: '18px', fontWeight: '500' }], 'caption': ['11px', { lineHeight: '14px', letterSpacing: '0.03em', fontWeight: '600' }], 'body-md': ['15px', { lineHeight: '20px', fontWeight: '400' }], 'body-lg': ['15px', { lineHeight: '20px', fontWeight: '500' }], 'headline-sm': ['16px', { lineHeight: '22px', fontWeight: '600' }], 'display-time': ['36px', { lineHeight: '40px', letterSpacing: '-0.02em', fontWeight: '700' }], 'headline-md': ['18px', { lineHeight: '24px', fontWeight: '600' }], 'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }], 'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '700' }] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-background-app text-text-primary flex flex-col min-h-screen antialiased select-none"><header class="fixed top-0 inset-x-0 z-50 bg-surface-card/95 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-6 px-4 flex items-center justify-between bg-surface-card text-text-primary font-caption text-caption"><span class="tabular-nums">15:04</span><div class="flex items-center gap-1.5 text-text-secondary"><span class="material-symbols-outlined text-[14px]">signal_cellular_alt</span><span class="material-symbols-outlined text-[14px]">wifi</span><span class="material-symbols-outlined text-[16px]">battery_full</span></div></div><div class="h-14 px-4 flex items-center justify-between"><div class="flex items-center gap-2"><div class="flex items-center gap-1.5"><span class="font-headline-md text-headline-md font-bold tracking-tight text-primary-container">CUPO</span><span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-primary-tint text-text-on-tint leading-none">PUCP</span></div><span class="text-outline-variant font-caption">|</span><h1 class="font-headline-sm text-headline-sm font-semibold text-text-primary truncate">Mis Reservas</h1></div><div class="flex items-center gap-2"><span class="font-caption text-caption text-text-muted hidden xs:inline">Dato de demostración</span><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div><div class="px-4 pb-2.5"><div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-tint text-primary-container text-caption font-caption"><span class="material-symbols-outlined text-[15px]">flag</span><span>Etapa 4 de 6 · Confirmación de llegada</span></div></div></header><main class="flex flex-col relative w-full px-margin pt-[124px] pb-24 bg-background-app min-h-screen"><div class="flex flex-col w-full pb-6 space-y-4">
+<!-- Interactive Urgent Alert: Countdown banner with dynamic vibe -->
+<div class="relative overflow-hidden rounded-xl bg-warning-surface p-4 shadow-sm">
+<div class="flex items-start gap-3">
+<div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-surface-card text-warning-text shadow-sm">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">timer</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-1">
+<p class="font-headline-sm text-headline-sm text-warning-text font-bold">Ventana de tolerancia</p>
+<span class="inline-flex items-center gap-1 rounded-full bg-surface-card px-2 py-0.5 font-caption text-caption text-warning-text shadow-xs font-semibold tabular-nums">
+<span class="w-1.5 h-1.5 rounded-full bg-warning-border animate-ping"></span>
+            6 min restantes
+          </span>
+</div>
+<p class="mt-1 font-body-sm text-body-sm text-text-secondary">
+          Tienes hasta las <span class="font-semibold text-text-primary">15:10</span> para confirmar tu llegada antes de que el espacio se libere automáticamente.
+        </p>
+</div>
+</div>
+</div>
+<!-- Reservation Highlight Card -->
+<div class="rounded-xl bg-surface-card p-4 shadow-sm flex flex-col space-y-4">
+<!-- Card Header / Identity -->
+<div class="flex items-center justify-between">
+<div>
+<span class="inline-block font-caption text-caption uppercase tracking-wider text-primary-container font-bold">Reserva activa</span>
+<h2 class="font-headline-lg text-headline-lg text-text-primary mt-0.5">Hoy · hasta las 17:00</h2>
+</div>
+<div class="flex flex-col items-end">
+<span class="inline-flex items-center gap-1 rounded-full bg-success-surface px-2.5 py-1 text-success-text font-caption text-caption">
+<span class="material-symbols-outlined text-[15px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+          Confirmada
+        </span>
+<span class="font-caption text-caption text-text-muted mt-1 tabular-nums">Ref: #CUPO-8924</span>
+</div>
+</div>
+<!-- Visual Anchor / Space preview snippet -->
+<div class="relative h-28 w-full overflow-hidden rounded-lg bg-surface-container-low">
+<img class="h-full w-full object-cover" data-alt="Modern high-tech university library study cubicle with ergonomic glass walls, clean wooden table, PUCP campus architecture, soft natural afternoon sunlight, ambient institutional academic atmosphere, 4k high detail" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9uTS25LD4jH2JHqbO69zdljOF121-4GmWKJYsZIyPdWc1IW9JLv6XY_NmNkMw8hZQFmBvBk7jwPWXNG7MP2rJxox7Pz6YzbYkR2L7vsqCRN68PvXMsKbkoACoPh8APOzJmDes61f-dipEk1R9mkGaD-G3UB-Gk9xIClte3hkYpMGZ-3dsCqoOWnyAaW_Uc_jxXAwlLD3bkL_WCGDwgnlYnAu3twBYzMFhSi1QwQ4"/>
+<div class="absolute inset-0 bg-gradient-to-t from-text-primary/70 via-text-primary/20 to-transparent flex items-end p-3">
+<div class="flex items-center gap-2 text-text-on-primary">
+<span class="material-symbols-outlined text-[18px]">meeting_room</span>
+<span class="font-body-lg text-body-lg font-bold drop-shadow-sm">Complejo de Innovación Académica</span>
+</div>
+</div>
+</div>
+<!-- Structured Info Rows -->
+<div class="flex flex-col space-y-2.5 pt-1">
+<!-- Row 1: Lugar -->
+<div class="flex items-center justify-between rounded-lg bg-surface-container-low p-3 transition-colors">
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary-tint text-primary-container">
+<span class="material-symbols-outlined text-[20px]">apartment</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-caption text-caption text-text-muted uppercase tracking-wider">Lugar</span>
+<span class="font-body-md text-body-md font-semibold text-text-primary truncate">CIA · Piso 2 · Cubículo 4</span>
+</div>
+</div>
+<button class="flex h-11 w-11 items-center justify-center rounded-lg text-primary-container hover:bg-primary-tint/50" title="Ver croquis" type="button">
+<span class="material-symbols-outlined text-[20px]">map</span>
+</button>
+</div>
+<!-- Row 2: Tipo -->
+<div class="flex items-center justify-between rounded-lg bg-surface-container-low p-3">
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary-tint text-primary-container">
+<span class="material-symbols-outlined text-[20px]">groups</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-caption text-caption text-text-muted uppercase tracking-wider">Tipo</span>
+<span class="font-body-md text-body-md font-semibold text-text-primary truncate">Grupal · 3 personas</span>
+</div>
+</div>
+<span class="inline-flex items-center gap-1 rounded-full bg-info-surface px-2 py-0.5 font-caption text-caption text-info-text font-medium">
+<span class="material-symbols-outlined text-[14px]">how_to_reg</span>
+          3 registrados
+        </span>
+</div>
+<!-- Row 3: Check-in / Tolerance window -->
+<div class="flex items-center justify-between rounded-lg bg-surface-container-low p-3">
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-warning-surface text-warning-text">
+<span class="material-symbols-outlined text-[20px]">schedule</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-caption text-caption text-text-muted uppercase tracking-wider">Check-in</span>
+<span class="font-body-md text-body-md font-semibold text-text-primary">15:00 a 15:10</span>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-label-md text-label-md text-warning-text font-bold tabular-nums">15:04 actual</span>
+<span class="font-caption text-caption text-text-muted">Tolerancia activa</span>
+</div>
+</div>
+<!-- Row 4: Quota Consumption Info -->
+<div class="flex items-center justify-between rounded-lg bg-surface-container-low p-3">
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary-tint text-primary-container">
+<span class="material-symbols-outlined text-[20px]">hourglass_top</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-caption text-caption text-text-muted uppercase tracking-wider">Uso de cuota diaria</span>
+<span class="font-body-md text-body-md font-semibold text-text-primary">2 horas reservadas</span>
+</div>
+</div>
+<span class="font-caption text-caption text-text-secondary">Límite: 2 h/día</span>
+</div>
+</div>
+</div>
+<!-- Instruction Callout Notice -->
+<div class="rounded-xl bg-info-surface p-4 flex items-start gap-3 shadow-xs">
+<div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface-card text-info-text shadow-xs">
+<span class="material-symbols-outlined text-[18px]">qr_code_scanner</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-headline-sm text-headline-sm text-info-text font-semibold">Al llegar al espacio</p>
+<p class="mt-0.5 font-body-sm text-body-sm text-text-secondary leading-snug">
+        Escanea el código QR adherido junto a la puerta del <strong class="text-text-primary font-medium">Cubículo 4</strong> o introduce el PIN numérico en pantalla.
+      </p>
+</div>
+</div>
+<!-- Interactive Primary Action Section -->
+<div class="pt-2 flex flex-col space-y-3">
+<!-- Main Check-in CTA Button -->
+<button class="w-full min-h-[48px] h-12 rounded-xl bg-primary-container text-text-on-primary font-body-lg text-body-lg font-semibold flex items-center justify-center gap-2 shadow-md active:bg-primary-hover transition-all cursor-pointer" id="checkInBtn" type="button">
+<span class="material-symbols-outlined text-[22px]">qr_code_scanner</span>
+<span>Hacer check-in ahora</span>
+</button>
+<!-- Alternative Action / Quick PIN Modal Trigger -->
+<button class="w-full min-h-[44px] h-11 rounded-xl bg-surface-card text-primary-container font-body-md text-body-md font-medium flex items-center justify-center gap-1.5 hover:bg-surface-container-low transition-colors" id="pinManualBtn" type="button">
+<span class="material-symbols-outlined text-[18px]">dialpad</span>
+<span>Ingresar código manual</span>
+</button>
+</div>
+<!-- Micro-dialog for Pin Fallback (Simulated Mobile Utility) -->
+<div class="hidden rounded-xl bg-surface-card p-4 shadow-sm flex flex-col space-y-3" id="pinSection">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-[20px]">pin</span>
+<span class="font-headline-sm text-headline-sm text-text-primary">Código PIN de respaldo</span>
+</div>
+<button class="h-8 w-8 flex items-center justify-center rounded-full hover:bg-surface-container-high text-text-muted" id="closePinBtn" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary">
+      Si la cámara no reconoce el QR, ingresa este PIN en el lector o comparte con tus compañeros:
+    </p>
+<div class="flex items-center justify-between rounded-lg bg-surface-container-low px-4 py-3">
+<span class="font-display-time text-headline-lg tracking-widest text-primary-container tabular-nums font-bold">4892</span>
+<button class="flex h-11 items-center gap-1.5 px-3 rounded-lg bg-primary-tint text-text-on-tint font-label-md text-label-md font-semibold hover:bg-primary-tint-hover transition-colors" id="copyPinBtn" type="button">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+<span id="copyText">Copiar</span>
+</button>
+</div>
+</div>
+<!-- Bottom Navigation Dynamic Highlighting Script -->
+<script>
+    (function() {
+      // Set 'Mis reservas' tab as active according to specification
+      const navLinks = document.querySelectorAll('nav a');
+      navLinks.forEach(link => {
+        const path = link.getAttribute('data-path');
+        if (path === 'mis-reservas') {
+          link.classList.remove('text-text-muted');
+          link.classList.add('text-primary-container', 'font-semibold');
+          const icon = link.querySelector('.material-symbols-outlined');
+          if (icon) {
+            icon.style.fontVariationSettings = "'FILL' 1";
+          }
+          // Add subtle active indicator dot
+          const indicator = document.createElement('span');
+          indicator.className = 'w-1 h-1 rounded-full bg-primary-container mt-0.5';
+          link.appendChild(indicator);
+        } else {
+          link.classList.remove('text-primary-container');
+          link.classList.add('text-text-muted');
+        }
+      });
+
+      // Micro-interactions: Manual PIN toggle
+      const pinBtn = document.getElementById('pinManualBtn');
+      const pinSection = document.getElementById('pinSection');
+      const closePinBtn = document.getElementById('closePinBtn');
+      const checkInBtn = document.getElementById('checkInBtn');
+      const copyPinBtn = document.getElementById('copyPinBtn');
+      const copyText = document.getElementById('copyText');
+
+      if (pinBtn && pinSection) {
+        pinBtn.addEventListener('click', () => {
+          pinSection.classList.toggle('hidden');
+          if (!pinSection.classList.contains('hidden')) {
+            pinSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        });
+      }
+
+      if (closePinBtn && pinSection) {
+        closePinBtn.addEventListener('click', () => {
+          pinSection.classList.add('hidden');
+        });
+      }
+
+      if (copyPinBtn && copyText) {
+        copyPinBtn.addEventListener('click', () => {
+          navigator.clipboard?.writeText('4892');
+          copyText.textContent = '¡Copiado!';
+          setTimeout(() => {
+            copyText.textContent = 'Copiar';
+          }, 2000);
+        });
+      }
+
+      if (checkInBtn) {
+        checkInBtn.addEventListener('click', () => {
+          const originalContent = checkInBtn.innerHTML;
+          checkInBtn.innerHTML = `
+            <span class="material-symbols-outlined text-[20px] animate-spin">progress_activity</span>
+            <span>Verificando llegada...</span>
+          `;
+          setTimeout(() => {
+            checkInBtn.className = 'w-full min-h-[48px] h-12 rounded-xl bg-secondary text-on-secondary font-body-lg text-body-lg font-semibold flex items-center justify-center gap-2 shadow-sm cursor-default';
+            checkInBtn.innerHTML = `
+              <span class="material-symbols-outlined text-[22px]">check_circle</span>
+              <span>¡Llegada confirmada!</span>
+            `;
+          }, 1200);
+        });
+      }
+    })();
+  </script>
+</div></main><nav class="fixed bottom-0 inset-x-0 z-50 pb-safe bg-surface-card/95 backdrop-blur-xl shadow-[0_-2px_10px_rgba(10,30,56,0.05)]" data-active-classes="text-primary-container"><div class="flex justify-around items-center h-16 px-2"><a class="flex flex-col items-center justify-center w-full h-full min-h-[44px] min-w-[44px] text-text-muted hover:text-text-primary transition-colors" data-path="buscar" href="#"><span class="material-symbols-outlined text-[24px]">search</span><span class="font-caption text-caption mt-0.5">Buscar</span></a><a aria-current="page" class="flex flex-col items-center justify-center w-full h-full min-h-[44px] min-w-[44px] transition-colors text-primary-container" data-path="mis-reservas" href="#"><span class="material-symbols-outlined text-[24px]">event_available</span><span class="font-caption text-caption mt-0.5">Mis reservas</span></a><a class="flex flex-col items-center justify-center w-full h-full min-h-[44px] min-w-[44px] text-text-muted hover:text-text-primary transition-colors" data-path="escanear-qr" href="#"><span class="material-symbols-outlined text-[24px]">qr_code_scanner</span><span class="font-caption text-caption mt-0.5">Escanear</span></a><a class="flex flex-col items-center justify-center w-full h-full min-h-[44px] min-w-[44px] text-text-muted hover:text-text-primary transition-colors" data-path="mi-uso" href="#"><span class="material-symbols-outlined text-[24px]">donut_large</span><span class="font-caption text-caption mt-0.5">Mi uso</span></a></div></nav></body></html>

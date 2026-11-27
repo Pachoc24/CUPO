@@ -1,0 +1,8 @@
+{
+  "name": "Remix Remix CUPO PUCP - Reserva y Devolución de Cubículos",
+  "description": "App móvil para reservar, hacer check-in con QR y liberar cubículos de las bibliotecas de la PUCP con recuperación de cuota de horas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

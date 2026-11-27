@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CUPO - Zonas de estudio</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#1557A0',
+            'primary-dark': '#0E3D73',
+            'primary-tint': '#E8F2FF',
+            'app-bg': '#F3F6FA',
+            'card-border': '#D3DFEE',
+            'text-primary': '#0A1E38',
+            'text-secondary': '#364B66',
+            'text-muted': '#5C708A',
+            'status-green-bg': '#E6F8F0',
+            'status-green-text': '#0C6B40',
+            'status-green-border': '#18A967',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      background-color: #0A1E38;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      display: none;
+    }
+    .custom-scroll {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-[#F3F6FA] min-h-screen flex justify-center p-0">
+<!-- Mobile Device Container -->
+<div class="w-full min-h-screen bg-[#F3F6FA] flex flex-col justify-between relative shadow-none overflow-hidden">
+<!-- Top Fixed Area: Status Bar & App Header -->
+<header class="bg-white border-b border-[#D3DFEE] flex-shrink-0 z-20">
+<!-- iOS / Mobile Status Bar -->
+<div class="h-11 px-7 flex justify-between items-center text-xs font-semibold text-[#0A1E38] pt-1">
+<span class="text-sm font-semibold tracking-tight">14:32</span>
+<div class="flex items-center space-x-2">
+<!-- Signal Icon -->
+<svg class="w-4 h-3.5 fill-current" viewbox="0 0 17 12">
+<rect height="4" rx="0.8" width="2.5" x="0" y="8"></rect>
+<rect height="6.5" rx="0.8" width="2.5" x="4.5" y="5.5"></rect>
+<rect height="9" rx="0.8" width="2.5" x="9" y="3"></rect>
+<rect height="11.5" rx="0.8" width="2.5" x="13.5" y="0.5"></rect>
+</svg>
+<!-- Wifi Icon -->
+<svg class="w-3.5 h-3.5 fill-current" viewbox="0 0 16 16">
+<path d="M8 12.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm-4.24-2.83a6 6 0 0 1 8.48 0 .75.75 0 0 1-1.06 1.06 4.5 4.5 0 0 0-6.36 0 .75.75 0 0 1-1.06-1.06zm-2.83-2.83a10 10 0 0 1 14.14 0 .75.75 0 0 1-1.06 1.06 8.5 8.5 0 0 0-12.02 0 .75.75 0 0 1-1.06-1.06z"></path>
+</svg>
+<!-- Battery Icon -->
+<div class="w-5 h-2.5 border border-[#0A1E38] rounded-sm p-0.5 flex items-center">
+<div class="w-full h-full bg-[#0A1E38] rounded-2xs"></div>
+</div>
+</div>
+</div>
+<!-- App Header: Logo & Title -->
+<div class="px-5 pb-3 pt-1 flex items-center justify-between">
+<div class="flex items-center space-x-2.5">
+<div class="bg-[#1557A0] text-white px-2.5 py-1 rounded-md font-bold tracking-wider text-sm flex items-center shadow-sm">
+<span class="">CUPO</span>
+</div>
+<div class="h-4 w-[1px] bg-[#D3DFEE]"></div>
+<h1 class="text-base font-bold text-[#0A1E38]">Zonas de estudio</h1>
+</div>
+<span class="text-[10px] font-semibold bg-[#E8F2FF] text-[#1557A0] px-2 py-0.5 rounded-full border border-[#1557A0]/20 tracking-wide">
+          PUCP
+        </span>
+</div>
+<!-- Stage Chip Banner -->
+<div class="px-5 pb-3">
+<div class="inline-flex items-center px-3 py-1 rounded-full bg-[#E8F2FF] border border-[#1557A0]/20 text-[#1557A0] text-xs font-semibold gap-1.5 shadow-xs">
+<svg class="w-3.5 h-3.5 text-[#1557A0]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+</svg>
+<span class="">Etapa 1 de 6 · Búsqueda de zonas</span>
+</div>
+</div>
+</header>
+<!-- Main Scrollable Content -->
+<main class="flex-1 overflow-y-auto px-5 py-3 space-y-4 custom-scroll">
+<!-- Informative Filter Chips Section -->
+<section class="bg-white rounded-2xl p-4 border border-[#D3DFEE] shadow-sm space-y-3">
+<div class="flex items-center justify-between pb-1 border-b border-[#F3F6FA]">
+<span class="text-xs font-bold uppercase tracking-wider text-[#364B66]">Criterios de búsqueda</span>
+<span class="text-[11px] font-medium text-[#5C708A] bg-[#F3F6FA] px-2 py-0.5 rounded">Informativo</span>
+</div>
+<!-- Filter 1: Tipo -->
+<div>
+<label class="block text-[11px] font-semibold text-[#5C708A] mb-1.5">Tipo de espacio</label>
+<div class="flex flex-wrap gap-1.5">
+<div class="min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-medium bg-[#F3F6FA] text-[#364B66] border border-transparent flex items-center">
+              Mesa individual
+            </div>
+<div class="min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#E8F2FF] text-[#1557A0] border border-[#1557A0] flex items-center gap-1.5 shadow-xs">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+</svg>
+              Cubículo
+            </div>
+<div class="min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-medium bg-[#F3F6FA] text-[#364B66] border border-transparent flex items-center">
+              Sala de grupo
+            </div>
+</div>
+</div>
+<!-- Filter 2: Día -->
+<div>
+<label class="block text-[11px] font-semibold text-[#5C708A] mb-1.5">Día</label>
+<div class="flex flex-wrap gap-1.5">
+<div class="min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#E8F2FF] text-[#1557A0] border border-[#1557A0] flex items-center gap-1.5 shadow-xs">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+</svg>
+              Hoy
+            </div>
+<div class="min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-medium bg-[#F3F6FA] text-[#364B66] border border-transparent flex items-center">
+              Mañana
+            </div>
+<div class="min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-medium bg-[#F3F6FA] text-[#364B66] border border-transparent flex items-center">
+              Pasado mañana
+            </div>
+</div>
+</div>
+<!-- Filter 3: Bloque Horario & Personas -->
+<div>
+<label class="block text-[11px] font-semibold text-[#5C708A] mb-1.5">Bloque de horario</label>
+<div class="flex flex-wrap gap-1.5">
+<div class="min-h-[44px] px-3 py-2 rounded-xl text-xs font-medium bg-[#F3F6FA] text-[#364B66] border border-transparent flex items-center">
+              13:00 a 15:00
+            </div>
+<div class="min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#E8F2FF] text-[#1557A0] border border-[#1557A0] flex items-center gap-1.5 shadow-xs">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+</svg>
+              15:00 a 17:00
+            </div>
+<div class="min-h-[44px] px-3 py-2 rounded-xl text-xs font-medium bg-[#F3F6FA] text-[#364B66] border border-transparent flex items-center">
+              17:00 a 19:00
+            </div>
+</div>
+</div>
+<!-- Row: Integrantes / Capacidad -->
+<div class="pt-1 flex items-center justify-between text-xs text-[#364B66] bg-[#F3F6FA] p-2.5 rounded-xl border border-[#D3DFEE]/60">
+<span class="font-medium flex items-center gap-1.5">
+<svg class="w-4 h-4 text-[#1557A0]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+            Personas requeridas
+          </span>
+<span class="font-bold text-[#0A1E38] bg-white px-2.5 py-1 rounded-md border border-[#D3DFEE] text-sm">3</span>
+</div>
+</section>
+<!-- Section Title & Results Counter -->
+<div class="flex items-baseline justify-between pt-1">
+<h2 class="text-sm font-bold text-[#0A1E38] flex items-center gap-2">
+<span class="">2 cubículos libres de 15:00 a 17:00</span>
+</h2>
+<span class="text-[11px] text-[#0C6B40] font-semibold bg-[#E6F8F0] px-2 py-0.5 rounded-full border border-[#18A967]/30">
+          En vivo
+        </span>
+</div>
+<!-- Card 1: CIA - Piso 2 (Available) -->
+<article class="bg-white rounded-2xl p-4 border-2 border-[#1557A0]/30 shadow-sm relative space-y-3 transition hover:shadow-md">
+<div class="flex justify-between items-start">
+<div>
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-[#18A967]"></span>
+<h3 class="text-base font-bold text-[#0A1E38]">CIA · Piso 2</h3>
+</div>
+<p class="text-xs font-semibold text-[#1557A0] mt-0.5">2 libres: Cubículo 4 y Cubículo 6</p>
+</div>
+<span class="text-[11px] text-[#5C708A] bg-[#F3F6FA] px-2 py-0.5 rounded-md font-medium">
+            dato de hace 2 min
+          </span>
+</div>
+<div class="flex items-center gap-2 text-xs text-[#364B66] bg-[#F3F6FA] p-2 rounded-xl">
+<svg class="w-4 h-4 text-[#1557A0] flex-shrink-0" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="">Aforo por cubículo: hasta 3 personas. Pizarra y 2 enchufes.</span>
+</div>
+<!-- Action Button (Min 44px height) -->
+<button class="w-full min-h-[44px] h-[46px] bg-[#1557A0] hover:bg-[#0E3D73] active:bg-[#0A2D55] text-white font-semibold text-sm rounded-xl flex items-center justify-center gap-2 shadow-sm transition">
+<span class="">Elegir cubículo</span>
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+</svg>
+</button>
+</article>
+<!-- Card 2: Ciencias Sociales - Piso 1 (No free cubicles, no button) -->
+<article class="bg-white/70 rounded-2xl p-4 border border-[#D3DFEE] shadow-xs space-y-2 opacity-90">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-slate-400"></span>
+<h3 class="text-base font-semibold text-[#5C708A]">Ciencias Sociales · Piso 1</h3>
+</div>
+<span class="text-[10px] uppercase font-bold text-[#5C708A] bg-[#EDF1F7] px-2 py-0.5 rounded">
+            Lleno
+          </span>
+</div>
+<p class="text-xs text-[#5C708A] font-medium flex items-center gap-1.5">
+<svg class="w-3.5 h-3.5 text-[#5C708A]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+          Sin cubículos libres en este bloque
+        </p>
+</article>
+<!-- Mandatory Demo Label -->
+<div class="pt-2 pb-1 text-center">
+<span class="text-[11px] font-medium text-[#5C708A] bg-white/80 border border-[#D3DFEE] px-3 py-1 rounded-full shadow-2xs">
+          Dato de demostración
+        </span>
+</div>
+</main>
+<!-- Bottom Navigation Bar (4 Tabs, 64px + safe area) -->
+<nav class="bg-white border-t border-[#D3DFEE] px-2 py-1 flex items-center justify-around z-20 flex-shrink-0 shadow-[0_-2px_10px_rgba(15,34,61,0.05)]">
+<!-- Tab 1: Buscar (Active) -->
+<button class="min-w-[44px] min-h-[44px] flex-1 flex flex-col items-center justify-center text-[#1557A0] relative group py-1">
+<div class="absolute top-0 w-8 h-[3px] bg-[#1557A0] rounded-b-md"></div>
+<svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+</svg>
+<span class="text-[11px] font-bold">Buscar</span>
+</button>
+<!-- Tab 2: Mis reservas -->
+<button class="min-w-[44px] min-h-[44px] flex-1 flex flex-col items-center justify-center text-[#5C708A] hover:text-[#1557A0] py-1 transition">
+<svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="text-[11px] font-medium">Mis reservas</span>
+</button>
+<!-- Tab 3: Escanear -->
+<button class="min-w-[44px] min-h-[44px] flex-1 flex flex-col items-center justify-center text-[#5C708A] hover:text-[#1557A0] py-1 transition">
+<div class="p-1 rounded-lg bg-[#F3F6FA] text-[#1557A0]">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<span class="text-[11px] font-medium">Escanear</span>
+</button>
+<!-- Tab 4: Mi uso -->
+<button class="min-w-[44px] min-h-[44px] flex-1 flex flex-col items-center justify-center text-[#5C708A] hover:text-[#1557A0] py-1 transition">
+<svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="text-[11px] font-medium">Mi uso</span>
+</button>
+</nav>
+<!-- Bottom Indicator Bar (iOS Home indicator safe space) -->
+<div class="h-4 bg-white flex justify-center items-center flex-shrink-0">
+<div class="w-32 h-1 bg-slate-300 rounded-full"></div>
+</div>
+</div>
+</body></html>

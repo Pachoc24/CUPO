@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "text-muted": "#5C708A", "success-text": "#0C6B40", "secondary-fixed": "#7cfbb0", "secondary": "#006d3f", "on-secondary-fixed-variant": "#00522e", "text-on-tint": "#0C3B70", "on-tertiary": "#ffffff", "outline": "#727782", "surface-card": "#FFFFFF", "primary-hover": "#0E3D73", "on-error-container": "#93000a", "primary-fixed": "#d5e3ff", "on-tertiary-fixed-variant": "#733600", "surface": "#f9f9ff", "secondary-fixed-dim": "#5ede96", "on-primary-fixed-variant": "#004689", "error-text": "#8F1D1D", "on-secondary": "#ffffff", "outline-variant": "#c2c6d3", "on-secondary-fixed": "#002110", "success-surface": "#E6F8F0", "border-focus": "#1557A0", "on-tertiary-fixed": "#311300", "text-on-primary": "#FFFFFF", "background": "#f9f9ff", "surface-muted": "#EBF1F8", "warning-text": "#7A3F00", "on-primary-fixed": "#001b3c", "secondary-container": "#7cfbb0", "inverse-on-surface": "#f0f0f7", "primary-fixed-dim": "#a7c8ff", "error": "#ba1a1a", "warning-surface": "#FFF5E5", "on-surface": "#191c20", "on-error": "#ffffff", "on-tertiary-container": "#ffc097", "primary-tint": "#E8F2FF", "error-surface": "#FDE8E8", "warning-border": "#D97706", "tertiary-fixed-dim": "#ffb688", "background-app": "#F3F6FA", "inverse-primary": "#a7c8ff", "surface-container-highest": "#e1e2e9", "text-secondary": "#364B66", "inverse-surface": "#2e3036", "primary-container": "#1557a0", "tertiary-fixed": "#ffdbc7", "info-surface": "#E8F2FF", "tertiary": "#683000", "primary": "#00407c", "tertiary-container": "#8b4300", "primary-tint-hover": "#D4E6FF", "on-primary-container": "#b3ceff", "surface-container-high": "#e7e8ee", "info-text": "#0C3B70", "surface-container-low": "#f3f3fa", "success-border": "#18A967", "surface-bright": "#f9f9ff", "border-subtle": "#D3DFEE", "error-border": "#DC2626", "on-surface-variant": "#424751", "surface-variant": "#e1e2e9", "text-primary": "#0A1E38", "info-border": "#1557A0", "on-background": "#191c20", "on-secondary-container": "#007443", "surface-container-lowest": "#ffffff", "error-container": "#ffdad6", "surface-container": "#ededf4", "surface-tint": "#215fa8", "on-primary": "#ffffff", "surface-dim": "#d9dae0" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "space-xs": "0.25rem", "margin": "1rem", "space-xl": "1.5rem", "gutter": "1rem", "space-lg": "1rem", "space-sm": "0.5rem", "space-md": "0.75rem" }, fontFamily: { "headline-md": ["Inter"], "body-md": ["Inter"], "body-sm": ["Inter"], "label-md": ["Inter"], "body-lg": ["Inter"], "caption": ["Inter"], "headline-sm": ["Inter"], "headline-lg": ["Inter"], "display-time": ["Inter"] }, fontSize: { "headline-md": ["18px", { "lineHeight": "24px", "fontWeight": "600" }], "body-md": ["15px", { "lineHeight": "20px", "fontWeight": "400" }], "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }], "label-md": ["13px", { "lineHeight": "18px", "fontWeight": "500" }], "body-lg": ["15px", { "lineHeight": "20px", "fontWeight": "500" }], "caption": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "600" }], "headline-sm": ["16px", { "lineHeight": "22px", "fontWeight": "600" }], "headline-lg": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "display-time": ["36px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }] } } } };</script><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-background-app text-text-primary min-h-screen flex flex-col font-body-md text-body-md antialiased"><header class="fixed top-0 inset-x-0 z-50 bg-surface-card/95 backdrop-blur-xl shadow-[0_1px_8px_rgba(10,30,56,0.04)] pt-safe"><div class="h-6 px-margin flex items-center justify-between text-text-muted font-caption text-caption select-none"><span class="font-label-md text-label-md text-text-primary font-semibold">15:40</span><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[15px]">signal_cellular_alt</span><span class="material-symbols-outlined text-[15px]">wifi</span><span class="material-symbols-outlined text-[17px]">battery_full</span></div></div><div class="h-14 px-margin flex items-center justify-between"><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs"><div class="w-8 h-8 rounded-lg bg-border-focus flex items-center justify-center text-on-primary font-headline-sm text-headline-sm font-bold tracking-tight shadow-[0_2px_6px_rgba(21,87,160,0.25)]">C</div><div class="flex flex-col leading-none"><span class="font-caption text-caption font-bold text-border-focus tracking-wider">CUPO</span><span class="text-[9px] font-bold text-text-muted tracking-tight">PUCP</span></div></div><div class="h-5 w-[1px] bg-border-subtle"></div><h1 class="font-headline-sm text-headline-sm text-text-primary truncate max-w-[150px]">Mis Reservas</h1></div><div class="flex items-center gap-space-sm"><span class="hidden sm:inline-block px-space-xs py-0.5 rounded-full bg-surface-muted text-text-muted font-caption text-caption uppercase tracking-wider">Dato demo</span><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-on-primary shadow-sm"><span class="material-symbols-outlined text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full px-margin pt-20 pb-24 bg-background-app min-h-screen"><div class="flex flex-col w-full pb-8">
+<!-- Stepper / Stage Indicator Badge -->
+<div class="flex items-center justify-between mb-4">
+<div class="inline-flex items-center gap-space-xs px-3 py-1.5 rounded-full bg-primary-tint text-text-on-tint shadow-sm">
+<span class="material-symbols-outlined text-[16px]">hourglass_top</span>
+<span class="font-caption text-caption uppercase tracking-wider font-bold">Etapa 5 de 6 · Liberación</span>
+</div>
+<div class="flex items-center gap-1.5 text-text-muted">
+<span class="w-1.5 h-1.5 rounded-full bg-border-subtle"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-border-subtle"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-border-subtle"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-border-subtle"></span>
+<span class="w-2.5 h-1.5 rounded-full bg-border-focus"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-border-subtle"></span>
+</div>
+</div>
+<!-- Main Card Container -->
+<div class="bg-surface-card rounded-[20px] p-6 shadow-md flex flex-col items-center text-center relative overflow-hidden">
+<!-- Decorative Ambient Glow -->
+<div class="absolute -top-12 -right-12 w-32 h-32 bg-primary-tint rounded-full filter blur-2xl opacity-60 pointer-events-none"></div>
+<div class="absolute -bottom-10 -left-10 w-28 h-28 bg-success-surface rounded-full filter blur-xl opacity-70 pointer-events-none"></div>
+<!-- Question Mark Top Icon Hero -->
+<div class="relative w-16 h-16 rounded-full bg-primary-tint flex items-center justify-center mb-4 text-border-focus shadow-inner">
+<span class="material-symbols-outlined text-[36px]" style="font-variation-settings: 'FILL' 1;">help</span>
+<span class="absolute -bottom-0.5 -right-0.5 w-5 h-5 rounded-full bg-success-surface flex items-center justify-center text-success-text shadow-sm">
+<span class="material-symbols-outlined text-[14px] font-bold">schedule</span>
+</span>
+</div>
+<!-- Title & Welcoming Feedback Message -->
+<h2 class="font-headline-lg text-headline-lg text-text-primary tracking-tight mb-2">
+      ¿Liberar ahora?
+    </h2>
+<p class="font-body-md text-body-md text-text-muted leading-relaxed px-1 mb-6">
+      Si sales a las <strong class="text-text-primary font-semibold">15:40</strong>, el cubículo quedará disponible para otro compañero y recuperarás <strong class="text-success-text font-semibold">1 h 20 min</strong> de tu cuota semanal.
+    </p>
+<!-- Space Context Mini-pill -->
+<div class="w-full flex items-center justify-center gap-space-xs py-1.5 px-3 mb-4 rounded-lg bg-surface-muted text-text-secondary font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px] text-border-focus">meeting_room</span>
+<span class="font-semibold text-text-primary">Cubículo 4</span>
+<span class="text-text-muted">·</span>
+<span>Complejo de Innovación Académica (CIA)</span>
+<span class="text-text-muted">·</span>
+<span class="text-text-muted">Piso 2</span>
+</div>
+<!-- Detail Breakdown Surface -->
+<div class="w-full bg-surface-container-low rounded-xl p-4 flex flex-col gap-3 mb-6 text-left">
+<!-- Row 1: Departure Time -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2 text-text-secondary">
+<div class="w-7 h-7 rounded-full bg-surface-card flex items-center justify-center text-text-muted shadow-sm">
+<span class="material-symbols-outlined text-[16px]">logout</span>
+</div>
+<span class="font-body-md text-body-md">Hora de salida</span>
+</div>
+<div class="flex items-center gap-1.5 font-headline-sm text-headline-sm text-text-primary font-bold">
+<span>15:40</span>
+<span class="font-caption text-caption text-text-muted font-normal uppercase">PEN</span>
+</div>
+</div>
+<!-- Subtle Spacer Divider -->
+<div class="w-full h-px bg-surface-container-highest"></div>
+<!-- Row 2: Reimbursed Quota Hours -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2 text-text-secondary">
+<div class="w-7 h-7 rounded-full bg-success-surface flex items-center justify-center text-success-text shadow-sm">
+<span class="material-symbols-outlined text-[17px]">update</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md">Horas devueltas</span>
+<span class="font-caption text-caption text-success-text font-semibold">Abono automático</span>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-headline-sm text-headline-sm text-success-text font-bold">+1 h 20 min</span>
+<span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-success-surface text-success-text font-caption text-caption mt-0.5 font-semibold">
+<span class="material-symbols-outlined text-[12px]">check</span> a tu cuota
+          </span>
+</div>
+</div>
+<!-- Subtle Spacer Divider -->
+<div class="w-full h-px bg-surface-container-highest"></div>
+<!-- Row 3: Current Quota Impact Visual Indicator -->
+<div class="flex flex-col gap-1.5 pt-0.5">
+<div class="flex justify-between items-center text-caption font-caption text-text-muted">
+<span>Balance semanal de reserva</span>
+<span class="text-text-primary font-semibold">4 h 40 min / 6 h max</span>
+</div>
+<!-- Multi-segment Quota Gauge -->
+<div class="w-full h-2 rounded-full bg-surface-muted overflow-hidden flex">
+<div class="h-full bg-border-focus" style="width: 55%;" title="Tiempo consumido"></div>
+<div class="h-full bg-success-border" style="width: 22%;" title="Tiempo devuelto"></div>
+<div class="h-full bg-transparent" style="width: 23%;" title="Tiempo disponible"></div>
+</div>
+<div class="flex items-center justify-between text-[11px] text-text-muted pt-0.5">
+<span class="flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-border-focus inline-block"></span> Consumido
+          </span>
+<span class="flex items-center gap-1 text-success-text font-medium">
+<span class="w-2 h-2 rounded-full bg-success-border inline-block"></span> Restituido hoy
+          </span>
+</div>
+</div>
+</div>
+<!-- Action Buttons with Mandated Ergonomics (>=48px touch targets) -->
+<div class="w-full flex flex-col gap-3">
+<!-- Primary Confirm Action Button -->
+<button aria-label="Confirmar liberación anticipada del cubículo" class="w-full min-h-[48px] h-12 px-6 rounded-xl bg-border-focus hover:bg-primary-hover active:scale-[0.99] text-text-on-primary font-headline-sm text-headline-sm font-semibold flex items-center justify-center gap-2 shadow-sm transition-all focus:outline-none" id="btn-confirm-release" type="button">
+<span class="material-symbols-outlined text-[20px]">door_open</span>
+<span>Sí, liberar espacio</span>
+</button>
+<!-- Secondary Dismiss Action Button -->
+<button aria-label="Cancelar y permanecer en la reserva actual" class="w-full min-h-[48px] h-12 px-6 rounded-xl bg-surface-card hover:bg-surface-muted active:scale-[0.99] text-border-focus font-headline-sm text-headline-sm font-semibold flex items-center justify-center gap-1.5 transition-all focus:outline-none" id="btn-cancel-release" type="button">
+<span>Cancelar y seguir usando</span>
+</button>
+</div>
+<!-- Reassurance Micro-copy -->
+<div class="mt-4 flex items-center justify-center gap-1.5 text-text-muted font-caption text-caption">
+<span class="material-symbols-outlined text-[15px] text-success-border">verified_user</span>
+<span>No genera penalizaciones ni cargos por no-show</span>
+</div>
+</div>
+<!-- Educational Card / Community Care -->
+<div class="mt-4 bg-surface-card rounded-xl p-4 shadow-sm flex items-start gap-3">
+<div class="w-8 h-8 rounded-lg bg-info-surface text-info-text flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">volunteer_activism</span>
+</div>
+<div class="flex flex-col text-left">
+<h3 class="font-body-lg text-body-lg text-text-primary font-semibold mb-0.5">Uso solidario del campus</h3>
+<p class="font-body-sm text-body-sm text-text-muted leading-relaxed">
+        Al liberar anticipadamente, ayudas a otros estudiantes en lista de espera durante periodos de alta demanda de exámenes.
+      </p>
+</div>
+</div>
+<!-- Bottom Page Footnote / System Watermark -->
+<div class="mt-6 text-center">
+<p class="font-caption text-caption text-text-muted select-none">
+      Dato de demostración · CUPO PUCP v2.4
+    </p>
+</div>
+</div>
+<script>
+  (function () {
+    const btnConfirm = document.getElementById('btn-confirm-release');
+    const btnCancel = document.getElementById('btn-cancel-release');
+
+    if (btnConfirm) {
+      btnConfirm.addEventListener('click', function () {
+        btnConfirm.disabled = true;
+        btnConfirm.innerHTML = `
+          <span class="material-symbols-outlined animate-spin text-[20px]">progress_activity</span>
+          <span>Procesando devolución...</span>
+        `;
+        setTimeout(() => {
+          btnConfirm.classList.remove('bg-border-focus', 'hover:bg-primary-hover');
+          btnConfirm.classList.add('bg-success-border');
+          btnConfirm.innerHTML = `
+            <span class="material-symbols-outlined text-[20px]">check_circle</span>
+            <span>¡Espacio liberado! (+1h 20m)</span>
+          `;
+        }, 900);
+      });
+    }
+
+    if (btnCancel) {
+      btnCancel.addEventListener('click', function () {
+        window.history.back();
+      });
+    }
+  })();
+</script></main><nav class="fixed bottom-0 inset-x-0 z-50 pb-safe bg-surface-card/95 backdrop-blur-xl shadow-[0_-2px_12px_rgba(10,30,56,0.06)]" data-active-classes="text-border-focus font-semibold before:absolute before:top-0 before:inset-x-3 before:h-0.5 before:bg-border-focus before:rounded-full"><div class="h-16 flex items-stretch justify-around px-space-xs"><a class="relative flex flex-col items-center justify-center min-w-[64px] min-h-[44px] px-space-sm py-1 text-text-muted hover:text-text-primary transition-colors" data-path="buscar" href="#"><span class="material-symbols-outlined text-[22px]">search</span><span class="font-caption text-caption mt-0.5">Buscar</span></a><a aria-current="page" class="relative flex flex-col items-center justify-center min-w-[64px] min-h-[44px] px-space-sm py-1 transition-colors text-border-focus font-semibold before:absolute before:top-0 before:inset-x-3 before:h-0.5 before:bg-border-focus before:rounded-full" data-path="mis-reservas" href="#"><span class="material-symbols-outlined text-[22px]">bookmark_added</span><span class="font-caption text-caption mt-0.5">Mis reservas</span></a><a class="relative flex flex-col items-center justify-center min-w-[64px] min-h-[44px] px-space-sm py-1 text-text-muted hover:text-text-primary transition-colors" data-path="escanear" href="#"><span class="material-symbols-outlined text-[22px]">qr_code_scanner</span><span class="font-caption text-caption mt-0.5">Escanear</span></a><a class="relative flex flex-col items-center justify-center min-w-[64px] min-h-[44px] px-space-sm py-1 text-text-muted hover:text-text-primary transition-colors" data-path="mi-uso" href="#"><span class="material-symbols-outlined text-[22px]">bar_chart</span><span class="font-caption text-caption mt-0.5">Mi uso</span></a></div></nav></body></html>

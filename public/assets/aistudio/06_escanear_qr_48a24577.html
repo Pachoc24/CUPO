@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=390, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>CUPO - Check-in</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #F3F6FA;
+      color: #1A202C;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+    /* Animación del haz láser vertical suave */
+    @keyframes laserSweep {
+      0% {
+        top: 6px;
+        opacity: 0.9;
+      }
+      50% {
+        top: calc(100% - 10px);
+        opacity: 1;
+      }
+      100% {
+        top: 6px;
+        opacity: 0.9;
+      }
+    }
+    .animate-laser {
+      animation: laserSweep 2.4s ease-in-out infinite;
+    }
+
+    /* Brillo y pulsación sutil de las esquinas */
+    @keyframes cornerGlow {
+      0%, 100% {
+        border-color: #1557A0;
+        filter: drop-shadow(0 0 2px rgba(0, 210, 255, 0.4));
+      }
+      50% {
+        border-color: #00D2FF;
+        filter: drop-shadow(0 0 6px rgba(0, 210, 255, 0.85));
+      }
+    }
+    .reticle-corner {
+      animation: cornerGlow 2.4s ease-in-out infinite;
+      transition: border-color 0.3s ease;
+    }
+
+    /* Top Left & Right corners */
+    .corner-tl {
+      position: absolute;
+      top: -2px;
+      left: -2px;
+      width: 32px;
+      height: 32px;
+      border-top: 4px solid #1557A0;
+      border-left: 4px solid #1557A0;
+      border-top-left-radius: 8px;
+    }
+    .corner-tr {
+      position: absolute;
+      top: -2px;
+      right: -2px;
+      width: 32px;
+      height: 32px;
+      border-top: 4px solid #1557A0;
+      border-right: 4px solid #1557A0;
+      border-top-right-radius: 8px;
+    }
+    .corner-bl {
+      position: absolute;
+      bottom: -2px;
+      left: -2px;
+      width: 32px;
+      height: 32px;
+      border-bottom: 4px solid #1557A0;
+      border-left: 4px solid #1557A0;
+      border-bottom-left-radius: 8px;
+    }
+    .corner-br {
+      position: absolute;
+      bottom: -2px;
+      right: -2px;
+      width: 32px;
+      height: 32px;
+      border-bottom: 4px solid #1557A0;
+      border-right: 4px solid #1557A0;
+      border-bottom-right-radius: 8px;
+    }
+
+    /* Haz láser luminoso de barrido */
+    .laser-beam {
+      position: absolute;
+      left: 2px;
+      right: 2px;
+      height: 3px;
+      background: linear-gradient(90deg, rgba(0, 210, 255, 0) 0%, rgba(0, 210, 255, 0.95) 20%, #ffffff 50%, rgba(0, 210, 255, 0.95) 80%, rgba(0, 210, 255, 0) 100%);
+      box-shadow: 0 0 14px 3px rgba(0, 210, 255, 0.8), 0 0 4px 1px #1557A0;
+      pointer-events: none;
+      z-index: 25;
+    }
+    .laser-glow-spread {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -12px;
+      height: 26px;
+      background: linear-gradient(180deg, rgba(0, 210, 255, 0) 0%, rgba(0, 210, 255, 0.18) 50%, rgba(0, 210, 255, 0) 100%);
+      pointer-events: none;
+    }
+
+    /* Destello de cámara al capturar */
+    @keyframes cameraFlash {
+      0% { opacity: 0.9; }
+      100% { opacity: 0; }
+    }
+    .scanner-flash-active {
+      animation: cameraFlash 0.35s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-[#F3F6FA] min-h-screen">
+<div class="w-full max-w-[390px] min-h-screen bg-[#F3F6FA] flex flex-col justify-between relative select-none pb-20 mx-auto overflow-x-hidden">
+<!-- HEADER CONTAINER (STATUS BAR + TOP BAR) -->
+<header class="bg-[#FFFFFF] border-b border-gray-100 sticky top-0 z-30 shadow-sm">
+<!-- Status Bar (15:04) -->
+<div class="h-11 px-6 pt-2 flex items-center justify-between text-xs font-semibold text-gray-900 tracking-tight">
+<span class="text-[14px] font-bold">15:04</span>
+<div class="flex items-center space-x-2">
+<!-- Cellular signal -->
+<svg class="w-4 h-3.5" fill="currentColor" viewbox="0 0 17 12">
+<rect height="4" rx="0.5" width="2.5" x="0" y="8"></rect>
+<rect height="6" rx="0.5" width="2.5" x="4" y="6"></rect>
+<rect height="9" rx="0.5" width="2.5" x="8" y="3"></rect>
+<rect height="12" rx="0.5" width="2.5" x="12" y="0"></rect>
+</svg>
+<!-- Wi-Fi -->
+<svg class="w-4 h-3.5" fill="currentColor" viewbox="0 0 16 12">
+<path d="M8 9.5a1.5 1.5 0 100 3 1.5 1.5 0 000-3zm-4.2-3a5.9 5.9 0 018.4 0 .9.9 0 001.3-1.3 7.7 7.7 0 00-11 0 .9.9 0 001.3 1.3zm-2.8-2.8a9.8 9.8 0 0114 0 .9.9 0 001.3-1.3 11.6 11.6 0 00-16.6 0 .9.9 0 001.3 1.3z"></path>
+</svg>
+<!-- Battery -->
+<div class="flex items-center">
+<div class="w-6 h-3 border border-gray-900 rounded-sm p-0.5 flex items-center">
+<div class="w-full h-full bg-gray-900 rounded-[1px]"></div>
+</div>
+<div class="w-0.5 h-1.5 bg-gray-900 rounded-r-sm"></div>
+</div>
+</div>
+</div>
+<!-- Top Bar: Logo CUPO + PUCP badge + Título Check-in -->
+<div class="h-14 px-4 flex items-center justify-between">
+<div class="flex items-center space-x-2.5">
+<div class="flex items-center space-x-1.5">
+<span class="text-[#1557A0] font-black tracking-tight text-xl leading-none">CUPO</span>
+<span class="text-[10px] font-bold text-[#1557A0] bg-[#E8F2FF] px-1.5 py-0.5 rounded tracking-wide">PUCP</span>
+</div>
+<span class="text-gray-300 font-light text-xl">|</span>
+<h1 class="text-base font-bold text-gray-900 tracking-tight">Check-in</h1>
+</div>
+<!-- Right side icon / user profile -->
+<button aria-label="Perfil de usuario" class="w-9 h-9 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-gray-200 transition-colors">
+<svg class="w-5 h-5 text-gray-700" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</button>
+</div>
+</header>
+<!-- MAIN SCROLLABLE CONTENT -->
+<main class="flex-1 px-4 py-4 flex flex-col items-center relative">
+<!-- Chip azul claro: Etapa 4 de 6 · Confirmación de llegada -->
+<div class="w-full flex items-center mb-3.5 justify-center">
+<div class="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-[#E8F2FF] border border-[#1557A0]/20 text-[#1557A0] text-xs font-semibold shadow-xs">
+<svg class="w-3.5 h-3.5 text-[#1557A0]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="">Etapa 4 de 6 · Confirmación de llegada</span>
+</div>
+</div>
+<!-- Banner: Te quedan 6 min para hacer check-in (hasta las 15:10) -->
+<section class="w-full bg-[#FFF8EB] border border-[#F59E0B]/30 rounded-xl p-3.5 mb-4 shadow-sm">
+<div class="flex items-center space-x-3">
+<div class="w-9 h-9 rounded-full bg-[#FEF3C7] flex items-center justify-center flex-shrink-0 text-[#D97706]">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<div class="flex-1">
+<p class="text-xs font-bold text-[#92400E] leading-snug">
+              Te quedan 6 min para hacer check-in
+            </p>
+<p class="text-[11px] text-[#B45309] font-medium mt-0.5">
+              (hasta las 15:10 antes de liberar el cubículo)
+            </p>
+</div>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#F59E0B] text-white">
+            15:10 máx
+          </span>
+</div>
+</section>
+<!-- VISOR DE CÁMARA CON MARCO DE ESQUINAS Y CÓDIGO QR DIBUJADO -->
+<section class="w-full bg-[#FFFFFF] rounded-2xl border border-gray-200/80 p-4 shadow-sm flex flex-col items-center mb-4 transition-all duration-300" id="camera-card">
+<!-- Contenedor visor de cámara simulada con viñeta y textura -->
+<div class="w-full aspect-[4/3.8] max-h-[260px] bg-[#0c121e] rounded-xl relative overflow-hidden flex flex-col items-center justify-center p-4 shadow-inner transition-colors duration-300" id="viewfinder-container">
+<!-- Textura de cámara en vivo y viñeta digital simulada -->
+<div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(25,35,55,0.4)_0%,_rgba(6,9,16,0.92)_100%)] pointer-events-none"></div>
+<div class="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:16px_16px] opacity-40 pointer-events-none"></div>
+<!-- Flash visual para simulación de captura -->
+<div class="absolute inset-0 bg-white opacity-0 pointer-events-none z-40 transition-opacity" id="camera-flash"></div>
+<!-- Badge superior de visor: Escaneando en vivo con punto verde titilante -->
+<div class="absolute top-3 left-3 z-20 flex items-center space-x-1.5 bg-black/65 backdrop-blur-md px-2.5 py-1 rounded-full text-[11px] font-medium text-white border border-white/10 shadow-sm">
+<span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+<span class="-ml-2 w-2 h-2 rounded-full bg-emerald-400"></span>
+<span class="tracking-tight" id="scanner-badge-text">Escaneando en vivo...</span>
+</div>
+<!-- Luz auxiliar / flash toggle con interactividad -->
+<button aria-label="Linterna" class="absolute top-3 right-3 z-20 w-8 h-8 rounded-full bg-black/60 backdrop-blur-md flex items-center justify-center text-white/80 border border-white/15 hover:bg-black/80 active:scale-95 transition-all" id="torch-btn" onclick="toggleTorch()">
+<svg class="w-4 h-4 transition-colors" fill="none" id="torch-icon" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</button>
+<!-- MARCO DE ESQUINAS Y RETÍCULA DEL SCANNER -->
+<div class="relative w-44 h-44 bg-black/35 backdrop-blur-xs rounded-lg p-2.5 flex items-center justify-center border border-white/10 z-10 transition-all duration-300" id="reticle-box">
+<!-- 4 esquinas destacadas con pulsación leve/glow -->
+<div class="corner-tl reticle-corner"></div>
+<div class="corner-tr reticle-corner"></div>
+<div class="corner-bl reticle-corner"></div>
+<div class="corner-br reticle-corner"></div>
+<!-- Retícula central: punto de mira -->
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none z-20">
+<div class="w-6 h-6 border border-cyan-400/40 rounded-full flex items-center justify-center">
+<div class="w-1.5 h-1.5 bg-cyan-400 rounded-full shadow-[0_0_6px_#00D2FF]"></div>
+</div>
+</div>
+<!-- Haz láser de escaneo animado continuamente con gradiente cyan/azul -->
+<div class="laser-beam animate-laser" id="scanner-laser">
+<div class="laser-glow-spread"></div>
+</div>
+<!-- CÓDIGO QR DIBUJADO EN SVG ESTILIZADO -->
+<div class="w-32 h-32 bg-white rounded-md p-2 shadow-md flex items-center justify-center relative z-0">
+<svg class="w-full h-full text-gray-900" fill="currentColor" viewbox="0 0 100 100">
+<!-- Outer Finder Top-Left -->
+<rect fill="none" height="28" rx="2" stroke="currentColor" stroke-width="6" width="28" x="5" y="5"></rect>
+<rect height="12" rx="1" width="12" x="13" y="13"></rect>
+<!-- Outer Finder Top-Right -->
+<rect fill="none" height="28" rx="2" stroke="currentColor" stroke-width="6" width="28" x="67" y="5"></rect>
+<rect height="12" rx="1" width="12" x="75" y="13"></rect>
+<!-- Outer Finder Bottom-Left -->
+<rect fill="none" height="28" rx="2" stroke="currentColor" stroke-width="6" width="28" x="5" y="67"></rect>
+<rect height="12" rx="1" width="12" x="13" y="75"></rect>
+<!-- Timing patterns & Data modules -->
+<rect height="5" width="5" x="38" y="10"></rect>
+<rect height="5" width="5" x="48" y="10"></rect>
+<rect height="5" width="5" x="58" y="10"></rect>
+<rect height="5" width="5" x="38" y="18"></rect>
+<rect height="5" width="5" x="53" y="22"></rect>
+<rect height="5" width="5" x="10" y="38"></rect>
+<rect height="5" width="5" x="10" y="48"></rect>
+<rect height="5" width="5" x="10" y="58"></rect>
+<rect height="5" width="5" x="18" y="43"></rect>
+<rect height="5" width="5" x="22" y="53"></rect>
+<!-- Center Data Pattern -->
+<rect height="7" width="7" x="36" y="36"></rect>
+<rect height="6" width="6" x="47" y="36"></rect>
+<rect height="7" width="7" x="57" y="36"></rect>
+<rect height="6" width="6" x="36" y="47"></rect>
+<rect fill="#1557A0" height="8" width="8" x="46" y="46"></rect>
+<rect height="6" width="6" x="58" y="47"></rect>
+<rect height="7" width="7" x="36" y="57"></rect>
+<rect height="6" width="6" x="47" y="57"></rect>
+<rect height="7" width="7" x="57" y="57"></rect>
+<!-- Bottom-Right Modules -->
+<rect height="5" width="5" x="68" y="40"></rect>
+<rect height="5" width="5" x="78" y="40"></rect>
+<rect height="5" width="5" x="88" y="45"></rect>
+<rect height="5" width="5" x="73" y="50"></rect>
+<rect height="5" width="5" x="83" y="55"></rect>
+<rect height="5" width="5" x="40" y="70"></rect>
+<rect height="5" width="5" x="50" y="75"></rect>
+<rect height="6" width="6" x="68" y="68"></rect>
+<rect height="6" width="6" x="78" y="68"></rect>
+<rect height="6" width="6" x="88" y="74"></rect>
+<rect height="6" width="6" x="74" y="80"></rect>
+<rect height="6" width="6" x="84" y="86"></rect>
+<rect height="6" width="6" x="68" y="88"></rect>
+</svg>
+</div>
+</div>
+<!-- Indicador de ubicación de cámara inferior -->
+<div class="absolute bottom-2.5 z-10 flex items-center space-x-1.5 text-[11px] font-medium text-white/80 bg-black/40 px-2.5 py-0.5 rounded-full border border-white/10">
+<span class="">Cubículo 4 · CIA Piso 2</span>
+</div>
+</div>
+<!-- Texto guía: "Apunta al QR pegado en la puerta del Cubículo 4" -->
+<div class="mt-3.5 flex items-center space-x-2 text-center px-2">
+<svg class="w-4 h-4 text-[#1557A0] flex-shrink-0" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<p class="text-xs font-semibold text-gray-800 leading-snug">
+            Apunta al QR pegado en la puerta del <span class="text-[#1557A0] font-bold">Cubículo 4</span>
+</p>
+</div>
+</section>
+<!-- BOTÓN PRINCIPAL: "Simular lectura del QR" (Mínimo 44 px, altura 48 px) INTERACTIVO -->
+<div class="w-full mb-4">
+<button class="w-full h-12 bg-[#1557A0] hover:bg-[#0f437d] active:scale-[0.98] text-white font-semibold rounded-xl flex items-center justify-center space-x-2.5 shadow-md shadow-[#1557A0]/25 transition-all text-[15px]" id="simulate-scan-btn" onclick="triggerSimulatedScan()" style="min-height: 48px;">
+<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="" id="btn-scan-text">Simular lectura del QR</span>
+</button>
+</div>
+<!-- TOAST / BANNER DE CONFIRMACIÓN DE ESCANEO EXITOSO (Inicialmente oculto) -->
+<div class="w-full mb-3 hidden transform transition-all duration-300" id="success-toast">
+<div class="bg-emerald-50 border-2 border-emerald-500 rounded-xl p-3 flex items-center space-x-3 shadow-md">
+<div class="w-9 h-9 rounded-full bg-emerald-500 text-white flex items-center justify-center flex-shrink-0 animate-bounce">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+</svg>
+</div>
+<div class="flex-1">
+<p class="text-xs font-bold text-emerald-900">¡Código QR detectado!</p>
+<p class="text-[11px] text-emerald-700 font-medium">Cubículo 4 verificado · Check-in confirmado con éxito</p>
+</div>
+<span class="text-[10px] font-bold bg-emerald-200/80 text-emerald-800 px-2 py-0.5 rounded">Listo</span>
+</div>
+</div>
+<!-- CASOS DE DEMOSTRACIÓN -->
+<section class="w-full bg-[#FFFFFF] rounded-xl border border-gray-200/80 p-3.5 mb-2 shadow-xs text-center">
+<p class="text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-2.5 flex items-center justify-center space-x-1">
+<svg class="w-3.5 h-3.5 text-gray-400" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="">Casos de demostración</span>
+</p>
+<div class="flex items-center justify-center divide-x divide-gray-200">
+<a class="px-3.5 py-1.5 text-xs font-semibold text-[#1557A0] hover:text-[#0f437d] hover:underline flex items-center space-x-1" href="#" style="min-height: 44px;">
+<span class="">Plazo vencido</span>
+<svg class="w-3 h-3 text-[#1557A0]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</a>
+<a class="px-3.5 py-1.5 text-xs font-semibold text-[#1557A0] hover:text-[#0f437d] hover:underline flex items-center space-x-1" href="#" style="min-height: 44px;">
+<span class="">QR de otro ambiente</span>
+<svg class="w-3 h-3 text-[#1557A0]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</a>
+</div>
+</section>
+<!-- TEXTO PEQUEÑO NORMATIVO: "Dato de demostración" -->
+<div class="w-full text-center py-1 mt-1">
+<span class="text-[10px] font-medium text-gray-400 uppercase tracking-widest bg-gray-100/80 px-2 py-0.5 rounded">
+          Dato de demostración
+        </span>
+</div>
+</main>
+<!-- BARRA INFERIOR DE 4 PESTAÑAS (Buscar, Mis reservas, Escanear, Mi uso) CON ESCANEAR ACTIVA EN AZUL -->
+<nav aria-label="Navegación principal" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] h-16 bg-[#FFFFFF] border-t border-gray-200/90 flex items-center justify-around px-2 z-40 shadow-lg">
+<!-- Pestaña 1: Buscar (Inactiva) -->
+<button class="flex flex-col items-center justify-center flex-1 h-full py-1 text-gray-500 hover:text-gray-900 transition-colors" style="min-width: 44px; min-height: 44px;">
+<svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="text-[10px] font-medium">Buscar</span>
+</button>
+<!-- Pestaña 2: Mis reservas (Inactiva) -->
+<button class="flex flex-col items-center justify-center flex-1 h-full py-1 text-gray-500 hover:text-gray-900 transition-colors" style="min-width: 44px; min-height: 44px;">
+<svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="text-[10px] font-medium">Mis reservas</span>
+</button>
+<!-- Pestaña 3: Escanear (ACTIVA EN AZUL #1557A0 CON INDICADOR DE ENFOQUE) -->
+<button aria-current="page" class="flex flex-col items-center justify-center flex-1 h-full py-1 text-[#1557A0] relative" style="min-width: 44px; min-height: 44px;">
+<!-- Indicador de barra activa superior -->
+<span class="absolute top-0 w-10 h-0.5 bg-[#1557A0] rounded-full"></span>
+<div class="w-7 h-7 rounded-lg bg-[#E8F2FF] flex items-center justify-center mb-0.5">
+<svg class="w-4 h-4 text-[#1557A0]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path>
+</svg>
+</div>
+<span class="text-[11px] font-bold text-[#1557A0]">Escanear</span>
+</button>
+<!-- Pestaña 4: Mi uso (Inactiva) -->
+<button class="flex flex-col items-center justify-center flex-1 h-full py-1 text-gray-500 hover:text-gray-900 transition-colors" style="min-width: 44px; min-height: 44px;">
+<svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="text-[10px] font-medium">Mi uso</span>
+</button>
+</nav>
+</div>
+<!-- SCRIPTS PARA SIMULACIÓN INTERACTIVA -->
+<script>
+  let torchOn = false;
+  function toggleTorch() {
+    torchOn = !torchOn;
+    const btn = document.getElementById('torch-btn');
+    const icon = document.getElementById('torch-icon');
+    const viewfinder = document.getElementById('viewfinder-container');
+    if (torchOn) {
+      btn.classList.add('bg-amber-400', 'text-gray-900', 'border-amber-300');
+      btn.classList.remove('bg-black/60', 'text-white/80', 'border-white/15');
+      icon.classList.add('fill-current');
+      viewfinder.classList.add('brightness-125');
+    } else {
+      btn.classList.remove('bg-amber-400', 'text-gray-900', 'border-amber-300');
+      btn.classList.add('bg-black/60', 'text-white/80', 'border-white/15');
+      icon.classList.remove('fill-current');
+      viewfinder.classList.remove('brightness-125');
+    }
+  }
+
+  function triggerSimulatedScan() {
+    const flash = document.getElementById('camera-flash');
+    const cameraCard = document.getElementById('camera-card');
+    const reticleBox = document.getElementById('reticle-box');
+    const toast = document.getElementById('success-toast');
+    const btnText = document.getElementById('btn-scan-text');
+    const corners = document.querySelectorAll('.reticle-corner');
+    const badgeText = document.getElementById('scanner-badge-text');
+
+    // Efecto flash fotográfico
+    flash.classList.remove('scanner-flash-active');
+    void flash.offsetWidth; // Reflow
+    flash.classList.add('scanner-flash-active');
+
+    // Cambiar temporalmente a estado validado verde de éxito
+    badgeText.textContent = "¡QR verificado!";
+    cameraCard.classList.remove('border-gray-200/80');
+    cameraCard.classList.add('border-emerald-500', 'ring-2', 'ring-emerald-400/50');
+    reticleBox.classList.add('border-emerald-400');
+
+    corners.forEach(corner => {
+      corner.style.borderColor = '#10B981';
+      corner.style.filter = 'drop-shadow(0 0 8px rgba(16, 185, 129, 0.9))';
+    });
+
+    btnText.textContent = "¡Verificación exitosa!";
+    toast.classList.remove('hidden');
+
+    // Restaurar suavemente tras 3.5 segundos para permitir probarlo nuevamente
+    setTimeout(() => {
+      badgeText.textContent = "Escaneando en vivo...";
+      cameraCard.classList.add('border-gray-200/80');
+      cameraCard.classList.remove('border-emerald-500', 'ring-2', 'ring-emerald-400/50');
+      reticleBox.classList.remove('border-emerald-400');
+      corners.forEach(corner => {
+        corner.style.borderColor = '';
+        corner.style.filter = '';
+      });
+      btnText.textContent = "Simular lectura del QR";
+    }, 4000);
+  }
+</script>
+</body></html>

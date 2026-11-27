@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CUPO - Etapa 2 de 6 · Búsqueda de ambiente</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            pucp: {
+              DEFAULT: '#1557A0',
+              dark: '#0E3E75',
+              light: '#E8F2FF',
+              subtle: '#F3F6FA',
+              border: '#D3DFEE',
+              textMuted: '#5C708A',
+              textPrimary: '#1E293B',
+            },
+            status: {
+              freeBg: '#E6F8F0',
+              freeText: '#0C6B40',
+              reservedBg: '#FFF7E6',
+              reservedText: '#B25E09',
+              occupiedBg: '#F1F5F9',
+              occupiedText: '#64748B',
+            }
+          },
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="custom-scrollbars-and-reset">
+    /* Ocultar barra de scroll para emular app nativa en vista móvil */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-slate-900 min-h-screen flex items-center justify-center p-0 sm:p-4 text-pucp-textPrimary antialiased selection:bg-pucp selection:text-white">
+<!-- BEGIN: MobileDeviceContainer -->
+<!-- Contenedor exterior que simula las proporciones de un iPhone / Mobile iOS de alta densidad -->
+<main class="w-full max-w-[412px] h-[100dvh] sm:h-[870px] bg-pucp-subtle sm:rounded-[40px] shadow-2xl overflow-hidden flex flex-col relative border border-slate-700/30">
+<!-- BEGIN: iOSStatusBar -->
+<!-- Barra de estado superior estilo iOS (hora, isla dinámica/sensores, wifi, señal, batería) -->
+<header class="w-full bg-white px-7 pt-3 pb-2 flex justify-between items-center text-xs font-semibold text-slate-800 select-none z-20 shrink-0">
+<span class="tracking-tight text-sm font-semibold">14:32</span>
+<!-- Indicadores de señal, wifi y nivel de batería -->
+<div class="flex items-center space-x-1.5">
+<!-- Señal celular -->
+<svg aria-hidden="true" class="w-4 h-4 fill-current text-slate-800" viewbox="0 0 24 24">
+<path d="M2 17h3v4H2v-4zm5-5h3v9H7v-9zm5-5h3v14h-3V7zm5-5h3v19h-3V2z"></path>
+</svg>
+<!-- Wifi -->
+<svg aria-hidden="true" class="w-4 h-4 fill-current text-slate-800" viewbox="0 0 24 24">
+<path d="M12 4C7.31 4 3.07 5.9 0 8.98L12 21 24 8.98A16.88 16.88 0 0 0 12 4zm0 3.3c3.48 0 6.66 1.34 9.07 3.53L12 19.89 2.93 10.83C5.34 8.64 8.52 7.3 12 7.3z"></path>
+</svg>
+<!-- Batería -->
+<div aria-label="Batería 100%" class="w-5 h-2.5 border border-slate-700 rounded-sm p-0.5 flex items-center">
+<div class="h-full w-full bg-slate-800 rounded-2xs"></div>
+</div>
+</div>
+</header>
+<!-- END: iOSStatusBar -->
+<!-- BEGIN: TopNavigationBar -->
+<!-- Cabecera de la app con botón volver, identificador institucional y título de pantalla -->
+<section class="bg-white px-4 pt-2 pb-3 shadow-[0_2px_8px_rgba(0,0,0,0.04)] border-b border-pucp-border/60 shrink-0 z-10" data-purpose="app-header">
+<div class="flex items-center justify-between">
+<!-- Botón Volver con área de toque accesible de 44x44px -->
+<div class="flex items-center space-x-2">
+<button aria-label="Regresar a la búsqueda de zonas" class="w-11 h-11 -ml-2 rounded-full flex items-center justify-center text-pucp hover:bg-pucp-light/50 active:bg-pucp-light transition-colors" type="button">
+<svg class="w-6 h-6 stroke-[2.5]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M15 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<!-- Isotipo y Marca CUPO -->
+<div class="flex items-center space-x-2">
+<span class="bg-pucp text-white font-black text-xs px-2.5 py-1 rounded tracking-wide">CUPO</span>
+<span class="text-base font-bold text-slate-800 tracking-tight">CIA · Piso 2</span>
+</div>
+</div>
+<!-- Badge PUCP -->
+<span class="text-[11px] font-bold text-pucp border border-pucp/30 bg-pucp-light/50 px-2.5 py-0.5 rounded-full uppercase tracking-wider">
+          PUCP
+        </span>
+</div>
+<!-- Indicador de etapa del proceso -->
+<div class="mt-2.5 flex items-center">
+<div class="inline-flex items-center text-xs font-semibold text-pucp bg-pucp-light px-3 py-1 rounded-full border border-pucp/20">
+<svg class="w-3.5 h-3.5 mr-1 stroke-[2.5]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Etapa 2 de 6 · Búsqueda de ambiente</span>
+</div>
+</div>
+<!-- Metadatos de contexto seleccionados previamente -->
+<div class="mt-2 flex items-center text-xs text-pucp-textMuted space-x-3 px-1">
+<span class="flex items-center">
+<svg class="w-3.5 h-3.5 mr-1 text-slate-400" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+          Hoy 15:00 a 17:00
+        </span>
+<span class="text-slate-300">•</span>
+<span class="flex items-center">
+<svg class="w-3.5 h-3.5 mr-1 text-slate-400" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+          3 personas
+        </span>
+</div>
+</section>
+<!-- END: TopNavigationBar -->
+<!-- BEGIN: ScrollableContent -->
+<!-- Cuerpo interactivo principal desplazable -->
+<div class="flex-1 overflow-y-auto no-scrollbar px-4 py-3 space-y-3.5" data-purpose="main-booking-flow">
+<!-- Sección del Plano de Cubículos -->
+<section class="bg-white rounded-2xl p-3.5 border border-pucp-border shadow-xs" data-purpose="cubicle-floorplan-map">
+<!-- Título de sección y Leyenda de estados -->
+<div class="flex items-center justify-between pb-2.5 border-b border-slate-100">
+<h2 class="text-xs font-bold uppercase tracking-wider text-slate-700">Plano de cubículos</h2>
+<span class="text-[11px] text-slate-400 bg-slate-100 px-2 py-0.5 rounded-md font-medium">Informativo</span>
+</div>
+<!-- Leyenda con muestras de color -->
+<div class="grid grid-cols-4 gap-1 py-2 text-[10px] text-slate-600 font-medium text-center border-b border-slate-100/80 mb-3">
+<div class="flex items-center justify-center space-x-1">
+<span class="w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-emerald-100"></span>
+<span>Libre</span>
+</div>
+<div class="flex items-center justify-center space-x-1">
+<span class="w-2.5 h-2.5 rounded-full bg-pucp ring-2 ring-blue-100"></span>
+<span class="font-bold text-pucp">Elegido</span>
+</div>
+<div class="flex items-center justify-center space-x-1">
+<span class="w-2.5 h-2.5 rounded-full bg-amber-400 ring-2 ring-amber-100"></span>
+<span>Reservado</span>
+</div>
+<div class="flex items-center justify-center space-x-1">
+<span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
+<span>Ocupado</span>
+</div>
+</div>
+<!-- Matriz de Cubículos (2 filas de 4 columnas) -->
+<div class="grid grid-cols-4 gap-2">
+<!-- Cubículo 1: Ocupado -->
+<div class="bg-slate-50 border border-slate-200/80 rounded-xl p-2 flex flex-col items-center justify-between h-20 opacity-75">
+<span class="text-xs font-bold text-slate-500">C1</span>
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="text-[9px] font-semibold text-slate-500 uppercase">Ocupado</span>
+</div>
+<!-- Cubículo 2: Reservado -->
+<div class="bg-amber-50/70 border border-amber-200 rounded-xl p-2 flex flex-col items-center justify-between h-20">
+<span class="text-xs font-bold text-amber-800">C2</span>
+<svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="text-[9px] font-semibold text-amber-700 uppercase">Reservado</span>
+</div>
+<!-- Cubículo 3: Ocupado -->
+<div class="bg-slate-50 border border-slate-200/80 rounded-xl p-2 flex flex-col items-center justify-between h-20 opacity-75">
+<span class="text-xs font-bold text-slate-500">C3</span>
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="text-[9px] font-semibold text-slate-500 uppercase">Ocupado</span>
+</div>
+<!-- Cubículo 4: RESALTADO COMO ELEGIDO -->
+<button aria-current="true" class="bg-pucp-light border-2 border-pucp rounded-xl p-2 flex flex-col items-center justify-between h-20 shadow-md ring-2 ring-pucp/20 scale-[1.02] transform transition-all cursor-pointer" type="button">
+<div class="w-full flex items-center justify-between">
+<span class="text-xs font-black text-pucp">C4</span>
+<span class="w-2 h-2 rounded-full bg-emerald-500" title="Disponible"></span>
+</div>
+<!-- Icono de cubículo/estudio seleccionado con check -->
+<div class="w-6 h-6 rounded-full bg-pucp text-white flex items-center justify-center shadow-xs">
+<svg class="w-3.5 h-3.5 stroke-[3]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<span class="text-[9px] font-black text-pucp tracking-tight uppercase">Elegido</span>
+</button>
+<!-- Cubículo 5: Ocupado -->
+<div class="bg-slate-50 border border-slate-200/80 rounded-xl p-2 flex flex-col items-center justify-between h-20 opacity-75">
+<span class="text-xs font-bold text-slate-500">C5</span>
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="text-[9px] font-semibold text-slate-500 uppercase">Ocupado</span>
+</div>
+<!-- Cubículo 6: Libre -->
+<button class="bg-emerald-50/70 border border-emerald-300 rounded-xl p-2 flex flex-col items-center justify-between h-20 hover:border-pucp transition-all cursor-pointer" type="button">
+<div class="w-full flex items-center justify-between">
+<span class="text-xs font-bold text-emerald-800">C6</span>
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+</div>
+<svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="text-[9px] font-bold text-emerald-700 uppercase">Libre</span>
+</button>
+<!-- Cubículo 7: Ausente / Ocupado -->
+<div class="bg-slate-50 border border-slate-200/80 rounded-xl p-2 flex flex-col items-center justify-between h-20 opacity-75">
+<span class="text-xs font-bold text-slate-500">C7</span>
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="text-[9px] font-semibold text-slate-500 uppercase">Ocupado</span>
+</div>
+<!-- Cubículo 8: Reservado -->
+<div class="bg-amber-50/70 border border-amber-200 rounded-xl p-2 flex flex-col items-center justify-between h-20">
+<span class="text-xs font-bold text-amber-800">C8</span>
+<svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="text-[9px] font-semibold text-amber-700 uppercase">Reservado</span>
+</div>
+</div>
+</section>
+<!-- BEGIN: CubicleDetailCard -->
+<!-- Tarjeta con características y detalle del ambiente seleccionado -->
+<article class="bg-white rounded-2xl p-4 border border-pucp-border shadow-sm space-y-3" data-purpose="selected-cubicle-detail">
+<!-- Encabezado con estado -->
+<div class="flex items-center justify-between">
+<div>
+<h3 class="text-base font-bold text-slate-800">Cubículo 4</h3>
+<p class="text-xs text-slate-500">Edificio CIA · Segundo Piso</p>
+</div>
+<span class="inline-flex items-center text-xs font-semibold px-2.5 py-1 rounded-full bg-status-freeBg text-status-freeText border border-emerald-200">
+<svg class="w-3.5 h-3.5 mr-1 stroke-[3]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+            Libre
+          </span>
+</div>
+<!-- Características del espacio -->
+<div class="grid grid-cols-1 gap-2 pt-1">
+<div class="flex items-center text-xs text-slate-700 bg-slate-50 p-2 rounded-lg border border-slate-100">
+<svg class="w-4 h-4 text-pucp mr-2 shrink-0" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span>Capacidad máxima: <strong class="font-semibold text-slate-900">4 personas</strong></span>
+</div>
+<div class="flex items-center text-xs text-slate-700 bg-slate-50 p-2 rounded-lg border border-slate-100">
+<svg class="w-4 h-4 text-pucp mr-2 shrink-0" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span>Pizarra acrílica disponible (con borrador)</span>
+</div>
+<div class="flex items-center text-xs text-slate-700 bg-slate-50 p-2 rounded-lg border border-slate-100">
+<svg class="w-4 h-4 text-pucp mr-2 shrink-0" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span>2 enchufes funcionales de 220V</span>
+</div>
+</div>
+<!-- Nota informativa de tolerancia de check-in -->
+<div class="bg-blue-50/70 border border-blue-100 rounded-xl p-2.5 flex items-start space-x-2">
+<svg class="w-4 h-4 text-pucp shrink-0 mt-0.5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<p class="text-[11px] text-slate-600 leading-tight">
+            Tolerancia de check-in: <strong class="text-slate-800">10 minutos</strong> (15:00 a 15:10). Si no escaneas el QR en puerta, la reserva se libera automáticamente.
+          </p>
+</div>
+</article>
+<!-- END: CubicleDetailCard -->
+<!-- BEGIN: ActionContainer -->
+<!-- Botón de llamada a la acción principal y rótulo regulatorio -->
+<div class="pt-1 pb-2 space-y-2" data-purpose="reservation-actions">
+<button class="w-full min-h-[48px] bg-pucp hover:bg-pucp-dark active:scale-[0.99] text-white font-bold text-sm rounded-xl shadow-md flex items-center justify-center space-x-2 transition-all" type="button">
+<span>Reservar Cubículo 4</span>
+<svg class="w-4 h-4 stroke-[2.5]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<!-- Rótulo normativo visible y sutil -->
+<p class="text-center text-[11px] text-pucp-textMuted font-medium">
+          Dato de demostración
+        </p>
+</div>
+<!-- END: ActionContainer -->
+</div>
+<!-- END: ScrollableContent -->
+<!-- BEGIN: BottomNavigation -->
+<!-- Barra de navegación inferior móvil fija (4 pestañas, altura 64px, área táctil >= 44x44) -->
+<nav aria-label="Navegación principal" class="h-16 bg-white border-t border-pucp-border/80 px-2 flex items-center justify-around shrink-0 z-20 shadow-[0_-2px_10px_rgba(0,0,0,0.03)]">
+<!-- 1. Buscar (Activo) -->
+<a aria-current="page" class="min-w-[44px] min-h-[44px] flex flex-col items-center justify-center text-pucp relative" href="#buscar">
+<span class="absolute top-0 w-8 h-1 bg-pucp rounded-b-md"></span>
+<svg class="w-5 h-5 stroke-[2.5]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="text-[10px] font-bold mt-1">Buscar</span>
+</a>
+<!-- 2. Mis reservas -->
+<a class="min-w-[44px] min-h-[44px] flex flex-col items-center justify-center text-slate-500 hover:text-pucp transition-colors" href="#mis-reservas">
+<svg class="w-5 h-5 stroke-[2]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="text-[10px] font-medium mt-1">Mis reservas</span>
+</a>
+<!-- 3. Escanear -->
+<a class="min-w-[44px] min-h-[44px] flex flex-col items-center justify-center text-slate-500 hover:text-pucp transition-colors" href="#escanear">
+<svg class="w-5 h-5 stroke-[2]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="text-[10px] font-medium mt-1">Escanear</span>
+</a>
+<!-- 4. Mi uso -->
+<a class="min-w-[44px] min-h-[44px] flex flex-col items-center justify-center text-slate-500 hover:text-pucp transition-colors" href="#mi-uso">
+<svg class="w-5 h-5 stroke-[2]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="text-[10px] font-medium mt-1">Mi uso</span>
+</a>
+</nav>
+<!-- END: BottomNavigation -->
+<!-- Indicador Home bar iOS en el fondo -->
+<div class="w-full bg-white pb-1.5 flex justify-center shrink-0">
+<div class="w-32 h-1 bg-slate-300 rounded-full"></div>
+</div>
+</main>
+<!-- END: MobileDeviceContainer -->
+</body></html>

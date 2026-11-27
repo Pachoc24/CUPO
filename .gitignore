@@ -1,0 +1,17 @@
+﻿node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+
+# Variables de entorno y secretos
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*service-account*.json
+*.zip

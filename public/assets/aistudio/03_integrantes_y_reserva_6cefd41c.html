@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><title>CUPO - PUCP</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "primary-hover": "#0E3D73", "tertiary-fixed-dim": "#ffb688", "text-muted": "#5C708A", "error-border": "#DC2626", "on-secondary": "#ffffff", "text-on-primary": "#FFFFFF", "on-primary-fixed-variant": "#004689", "on-tertiary-container": "#ffc097", "info-surface": "#E8F2FF", "background-app": "#F3F6FA", "surface-container-lowest": "#ffffff", "error-text": "#8F1D1D", "text-primary": "#0A1E38", "on-error-container": "#93000a", "text-on-tint": "#0C3B70", "on-tertiary-fixed-variant": "#733600", "surface-container": "#ededf4", "surface-container-low": "#f3f3fa", "outline": "#727782", "on-primary-fixed": "#001b3c", "primary-tint": "#E8F2FF", "on-primary-container": "#b3ceff", "error-surface": "#FDE8E8", "inverse-surface": "#2e3036", "primary-tint-hover": "#D4E6FF", "surface-dim": "#d9dae0", "tertiary-fixed": "#ffdbc7", "primary-container": "#1557a0", "surface": "#f9f9ff", "surface-container-highest": "#e1e2e9", "text-secondary": "#364B66", "on-secondary-fixed": "#002110", "info-border": "#1557A0", "surface-card": "#FFFFFF", "success-surface": "#E6F8F0", "surface-container-high": "#e7e8ee", "error-container": "#ffdad6", "background": "#f9f9ff", "warning-text": "#7A3F00", "info-text": "#0C3B70", "secondary": "#006d3f", "on-tertiary-fixed": "#311300", "on-background": "#191c20", "on-surface-variant": "#424751", "surface-muted": "#EBF1F8", "border-subtle": "#D3DFEE", "error": "#ba1a1a", "on-secondary-fixed-variant": "#00522e", "success-text": "#0C6B40", "secondary-fixed": "#7cfbb0", "primary": "#00407c", "tertiary": "#683000", "on-surface": "#191c20", "warning-border": "#D97706", "inverse-primary": "#a7c8ff", "surface-tint": "#215fa8", "outline-variant": "#c2c6d3", "secondary-container": "#7cfbb0", "on-tertiary": "#ffffff", "success-border": "#18A967", "on-error": "#ffffff", "border-focus": "#1557A0", "on-primary": "#ffffff", "primary-fixed-dim": "#a7c8ff", "surface-bright": "#f9f9ff", "tertiary-container": "#8b4300", "primary-fixed": "#d5e3ff", "inverse-on-surface": "#f0f0f7", "warning-surface": "#FFF5E5", "secondary-fixed-dim": "#5ede96", "surface-variant": "#e1e2e9", "on-secondary-container": "#007443" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "space-xs": "0.25rem", "gutter": "1rem", "space-lg": "1rem", "space-xl": "1.5rem", "space-md": "0.75rem", "space-sm": "0.5rem", "margin": "1rem" }, fontFamily: { "body-md": ["Inter"], "body-lg": ["Inter"], "body-sm": ["Inter"], "caption": ["Inter"], "headline-md": ["Inter"], "label-md": ["Inter"], "headline-lg": ["Inter"], "headline-sm": ["Inter"], "display-time": ["Inter"] }, fontSize: { "body-md": ["15px", { lineHeight: "20px", fontWeight: "400" }], "body-lg": ["15px", { lineHeight: "20px", fontWeight: "500" }], "body-sm": ["13px", { lineHeight: "18px", fontWeight: "400" }], "caption": ["11px", { lineHeight: "14px", letterSpacing: "0.03em", fontWeight: "600" }], "headline-md": ["18px", { lineHeight: "24px", fontWeight: "600" }], "label-md": ["13px", { lineHeight: "18px", fontWeight: "500" }], "headline-lg": ["22px", { lineHeight: "28px", letterSpacing: "-0.01em", fontWeight: "700" }], "headline-sm": ["16px", { lineHeight: "22px", fontWeight: "600" }], "display-time": ["36px", { lineHeight: "40px", letterSpacing: "-0.02em", fontWeight: "700" }] } } } }</script><style>@layer base{html,body{width:100%;margin:0;padding:0;background-color:#F3F6FA;}.pb-safe{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 1.5rem);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-background-app text-text-primary font-body-md antialiased min-h-screen flex flex-col"><header class="fixed top-0 w-full z-50 bg-surface-card/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-5 px-margin flex items-center justify-between text-text-muted select-none"><span class="font-caption text-caption">14:32</span><div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[14px]">signal_cellular_alt</span><span class="material-symbols-outlined text-[14px]">wifi</span><span class="material-symbols-outlined text-[14px]">battery_full</span></div></div><div class="h-14 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm"><button aria-label="Regresar" class="min-h-[44px] min-w-[44px] -ml-2 flex items-center justify-center text-text-primary hover:text-primary-container transition-colors" onclick="history.back()" type="button"><span class="material-symbols-outlined text-[24px]">arrow_back</span></button><div class="flex items-center gap-1.5"><span class="font-headline-lg text-headline-lg text-primary-container tracking-tight">CUPO</span><span class="font-caption text-caption bg-primary-tint text-text-on-tint px-1.5 py-0.5 rounded-full uppercase">PUCP</span></div></div><div class="flex items-center gap-space-sm"><span class="font-headline-sm text-headline-sm text-text-primary mr-1">Confirmar Reserva</span><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 w-full bg-background-app pt-24 pb-safe px-margin flex flex-col"><div class="flex flex-col w-full pb-6 space-y-4">
+<!-- Step Indicator Pill & Status -->
+<div class="flex items-center justify-between pt-1">
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-tint shadow-sm">
+<span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+<span class="font-caption text-caption text-text-on-tint uppercase tracking-wider">Etapa 3 de 6 · Integrantes y reserva</span>
+</div>
+<span class="font-caption text-caption text-text-muted select-none">Dato de demostración</span>
+</div>
+<!-- Space Preview & Summary Card -->
+<div class="w-full bg-surface-card rounded-xl shadow-sm overflow-hidden flex flex-col">
+<!-- Image Header with Campus Architecture Vibe -->
+<div class="relative h-28 w-full bg-surface-muted overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Modern university study cubicle interior at PUCP Lima with sleek wooden acoustic wall panels, bright warm natural light through large glass windows, clean white study desk with ergonomic chairs, minimalist architecture, institutional modern aesthetic, crisp clean photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHSXB0kE8OjQ-yqQi65PjMDXpIVLwzq63LmJ4CzwIBMWH7Sq44fldyvlKw_Rzm3WcNQ86-4qDkCam78FA2Stsxc_HKy6RpT24G0d2hVLMkPvLvM8lPD-nhDrAUAFQgxD9o2RYp07RzNvkgoAIXLfxrLT90gpjTMiF3HW0H0Aq_fjJfU8JVySz3JuUU42Ut5oNm89MUq9F_rQ6BCD6wpCcKiSCqvB8Fw2_Q5tAlIsI"/>
+<div class="absolute inset-0 bg-gradient-to-t from-text-primary/70 via-text-primary/20 to-transparent"></div>
+<div class="absolute bottom-2.5 left-4 right-4 flex items-end justify-between text-text-on-primary">
+<div>
+<span class="font-caption text-caption uppercase tracking-wider text-primary-fixed block opacity-90">Complejo de Innovación Académica</span>
+<h2 class="font-headline-md text-headline-md font-bold leading-tight drop-shadow-sm">Cubículo 4 · CIA · Piso 2</h2>
+</div>
+<span class="font-label-md text-label-md bg-surface-card/90 text-text-primary backdrop-blur-md px-2.5 py-1 rounded-full font-semibold shadow-xs">
+          Nivel 2
+        </span>
+</div>
+</div>
+<!-- Structured Schedule & Key Rules -->
+<div class="p-space-lg flex flex-col gap-3">
+<div class="grid grid-cols-2 gap-2.5">
+<!-- Date & Time -->
+<div class="bg-background-app rounded-xl p-3 flex flex-col justify-between">
+<div class="flex items-center gap-1.5 text-text-muted mb-1">
+<span class="material-symbols-outlined text-[16px] text-primary-container">calendar_today</span>
+<span class="font-caption text-caption uppercase">Día y Horario</span>
+</div>
+<div>
+<div class="font-headline-sm text-headline-sm text-text-primary font-bold">Hoy</div>
+<div class="font-body-lg text-body-lg text-primary-container font-semibold tabular-nums">15:00 a 17:00</div>
+</div>
+</div>
+<!-- Mode & Group -->
+<div class="bg-background-app rounded-xl p-3 flex flex-col justify-between">
+<div class="flex items-center gap-1.5 text-text-muted mb-1">
+<span class="material-symbols-outlined text-[16px] text-primary-container">groups</span>
+<span class="font-caption text-caption uppercase">Modalidad</span>
+</div>
+<div>
+<div class="font-headline-sm text-headline-sm text-text-primary font-bold">Grupal</div>
+<div class="font-body-sm text-body-sm text-text-secondary">Capacidad: 3 personas</div>
+</div>
+</div>
+</div>
+<!-- Check-in Window Notification Pill -->
+<div class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-warning-surface text-warning-text">
+<span class="material-symbols-outlined text-[20px] shrink-0 text-warning-border" style="font-variation-settings: 'FILL' 1;">timer</span>
+<div class="min-w-0 flex-1">
+<p class="font-label-md text-label-md font-semibold leading-tight">Check-in obligatorio: 15:00 a 15:10</p>
+<p class="font-caption text-caption text-text-muted leading-tight mt-0.5">Tolerancia de 10 min para conservar el turno</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Members Section -->
+<div class="w-full bg-surface-card rounded-xl p-space-lg shadow-sm flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-[20px]">badge</span>
+<h3 class="font-headline-sm text-headline-sm text-text-primary">Integrantes del grupo</h3>
+</div>
+<span class="font-caption text-caption bg-surface-muted text-text-secondary px-2 py-0.5 rounded-full font-medium">1 de 3 confirmados</span>
+</div>
+<div class="flex flex-col gap-2">
+<!-- Member 1: Active User -->
+<div class="min-h-[48px] px-3 py-2.5 rounded-xl bg-background-app flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-primary-container text-text-on-primary flex items-center justify-center font-label-md text-label-md font-semibold shrink-0">
+            TÚ
+          </div>
+<div class="flex flex-col">
+<span class="font-body-lg text-body-lg text-text-primary font-semibold leading-none">Tú (responsable)</span>
+<span class="font-caption text-caption text-text-muted mt-0.5">Titular de la reserva</span>
+</div>
+</div>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-surface text-success-text font-caption text-caption font-semibold shrink-0">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+          Registrada
+        </span>
+</div>
+<!-- Member 2: Pending Arrival -->
+<div class="min-h-[48px] px-3 py-2.5 rounded-xl bg-background-app flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-surface-muted text-text-muted flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">person_outline</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md text-text-secondary font-medium leading-none">Integrante 2</span>
+<span class="font-caption text-caption text-text-muted mt-0.5">Libre para unirse</span>
+</div>
+</div>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-info-surface text-info-text font-caption text-caption font-semibold shrink-0">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+          Se unirá al llegar
+        </span>
+</div>
+<!-- Member 3: Pending Arrival -->
+<div class="min-h-[48px] px-3 py-2.5 rounded-xl bg-background-app flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-surface-muted text-text-muted flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">person_outline</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md text-text-secondary font-medium leading-none">Integrante 3</span>
+<span class="font-caption text-caption text-text-muted mt-0.5">Libre para unirse</span>
+</div>
+</div>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-info-surface text-info-text font-caption text-caption font-semibold shrink-0">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+          Se unirá al llegar
+        </span>
+</div>
+</div>
+</div>
+<!-- Educational Info Banner -->
+<div class="w-full bg-info-surface rounded-xl p-3.5 flex items-start gap-3 shadow-xs">
+<div class="w-7 h-7 rounded-full bg-primary-tint-hover flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-primary-container text-[18px]">info</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-body-sm text-body-sm text-text-on-tint leading-snug">
+        Reservas tú sola. Tus compañeros se unirán al llegar con el QR de la puerta y el código del grupo.
+      </p>
+</div>
+</div>
+<!-- Quota Status Tracker Card -->
+<div class="w-full bg-surface-card rounded-xl p-space-lg shadow-sm flex flex-col gap-2.5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-[20px]">hourglass_bottom</span>
+<span class="font-headline-sm text-headline-sm text-text-primary">Tus horas de hoy: 2 h disponibles</span>
+</div>
+<span class="font-label-md text-label-md font-semibold text-primary-container tabular-nums">2h / 2h</span>
+</div>
+<!-- Progress visual meter -->
+<div class="w-full h-3 bg-info-surface rounded-full overflow-hidden p-0.5 flex">
+<div class="h-full bg-primary-container rounded-full w-full transition-all duration-500 shadow-inner"></div>
+</div>
+<div class="flex items-center justify-between font-caption text-caption text-text-muted">
+<span>Consumo estimado: 2 h</span>
+<span class="text-secondary font-semibold">Horas reintegradas si sales antes</span>
+</div>
+</div>
+<!-- Main Action Button -->
+<div class="pt-2 flex flex-col gap-3">
+<button class="w-full h-12 min-h-[48px] bg-primary-container active:bg-primary-hover text-text-on-primary rounded-xl font-headline-sm text-headline-sm font-semibold flex items-center justify-center gap-2 shadow-md transition-colors active:scale-[0.99]" id="btn-confirm" type="button">
+<span class="material-symbols-outlined text-[20px]">lock_clock</span>
+<span>Confirmar reserva</span>
+</button>
+</div>
+<!-- Demo Interactive Edge-Cases Simulation -->
+<div class="w-full pt-1 pb-3 flex flex-col items-center gap-1.5 text-center">
+<div class="flex items-center gap-1.5 text-text-muted">
+<span class="material-symbols-outlined text-[14px]">science</span>
+<span class="font-caption text-caption uppercase tracking-wider">Casos de demostración</span>
+</div>
+<div class="flex items-center justify-center gap-4">
+<button class="min-h-[44px] min-w-[44px] px-2 py-1 inline-flex items-center gap-1 text-primary-container hover:text-primary-hover font-label-md text-label-md underline underline-offset-4 decoration-primary-tint-hover" onclick="showToast('Alerta de prueba: Has alcanzado el límite diario de 2 horas.')" type="button">
+<span>Horas insuficientes</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+<span class="text-border-subtle select-none">•</span>
+<button class="min-h-[44px] min-w-[44px] px-2 py-1 inline-flex items-center gap-1 text-error hover:text-error-text font-label-md text-label-md underline underline-offset-4 decoration-error-surface" onclick="showToast('Alerta de prueba: El cubículo fue reservado por otro grupo hace un instante.')" type="button">
+<span>Espacio ya reservado</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Interactive Feedback Dialog / Toast Container -->
+<div class="fixed bottom-6 left-4 right-4 z-50 pointer-events-none transition-all duration-300 opacity-0 translate-y-4" id="toast-container">
+<div class="bg-inverse-surface text-inverse-on-surface p-3.5 rounded-xl shadow-xl flex items-center gap-2.5">
+<span class="material-symbols-outlined text-warning-border shrink-0 text-[20px]">info</span>
+<span class="font-body-sm text-body-sm flex-1" id="toast-message">Mensaje de sistema</span>
+</div>
+</div>
+</div>
+<script>
+  function showToast(msg) {
+    const toast = document.getElementById('toast-container');
+    const label = document.getElementById('toast-message');
+    if (!toast || !label) return;
+    label.textContent = msg;
+    toast.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+    toast.classList.add('opacity-100', 'translate-y-0');
+    setTimeout(() => {
+      toast.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+      toast.classList.remove('opacity-100', 'translate-y-0');
+    }, 3200);
+  }
+
+  document.getElementById('btn-confirm')?.addEventListener('click', function() {
+    this.classList.add('scale-95');
+    setTimeout(() => this.classList.remove('scale-95'), 150);
+    showToast('¡Reserva creada con éxito! Código grupal generado: #PUCP-402');
+  });
+</script></main></body></html>
