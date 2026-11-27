@@ -74,7 +74,7 @@ BEGIN
     IF NOT FOUND THEN
         RAISE EXCEPTION 'USUARIO_NO_ENCONTRADO: el usuario no existe en el sistema';
     END IF;
-    IF v_usuario.estado_sancion = 'BLOQUEADO_TEMPORAL'
+    IF FALSE AND v_usuario.estado_sancion = 'BLOQUEADO_TEMPORAL' -- app de prueba: suspensión desactivada
        AND (v_usuario.fin_bloqueo_sancion IS NULL OR v_usuario.fin_bloqueo_sancion > now()) THEN
         RAISE EXCEPTION 'USUARIO_BLOQUEADO: suspendido hasta %', v_usuario.fin_bloqueo_sancion;
     END IF;

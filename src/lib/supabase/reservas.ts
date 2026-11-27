@@ -99,7 +99,7 @@ export async function crearReserva(payload: CrearReservaPayload): Promise<CrearR
     if (msg.includes('USUARIO_BLOQUEADO')) {
       const hasta = msg.match(/(\d{4}-\d{2}-\d{2})/)?.[1];
       throw new ForbiddenError(
-        `Tu cuenta está suspendida por acumular 3 faltas${hasta ? ` (hasta el ${hasta})` : ''}. Podrás reservar de nuevo al terminar la suspensión.`
+        `Tu cuenta está suspendida por acumular 3 faltas${hasta ? ` (hasta el ${hasta})` : ''}. Podrás reservar de nuevo al terminar la suspensión. Como esta es una app de prueba, podrás continuar realizando las reservas.`
       );
     }
     if (msg.includes('CUOTA_INSUFICIENTE')) {

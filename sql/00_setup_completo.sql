@@ -1259,7 +1259,7 @@ BEGIN
           AND ciclo_academico = v_ciclo;
 
         v_nueva_falta_num := v_faltas_previas + 1;
-        v_aplica_bloqueo := (v_nueva_falta_num >= 3);
+        v_aplica_bloqueo := FALSE; -- app de prueba: nunca se suspende la cuenta
 
         IF v_aplica_bloqueo THEN
             v_fin_bloqueo := now() + INTERVAL '7 days';
@@ -1384,7 +1384,7 @@ BEGIN
     IF NOT FOUND THEN
         RAISE EXCEPTION 'USUARIO_NO_ENCONTRADO: el usuario no existe en el sistema';
     END IF;
-    IF v_usuario.estado_sancion = 'BLOQUEADO_TEMPORAL'
+    IF FALSE AND v_usuario.estado_sancion = 'BLOQUEADO_TEMPORAL' -- app de prueba: suspensión desactivada
        AND (v_usuario.fin_bloqueo_sancion IS NULL OR v_usuario.fin_bloqueo_sancion > now()) THEN
         RAISE EXCEPTION 'USUARIO_BLOQUEADO: suspendido hasta %', v_usuario.fin_bloqueo_sancion;
     END IF;

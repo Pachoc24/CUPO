@@ -305,7 +305,7 @@ BEGIN
           AND ciclo_academico = v_ciclo;
 
         v_nueva_falta_num := v_faltas_previas + 1;
-        v_aplica_bloqueo := (v_nueva_falta_num >= 3);
+        v_aplica_bloqueo := FALSE; -- app de prueba: nunca se suspende la cuenta
 
         IF v_aplica_bloqueo THEN
             v_fin_bloqueo := now() + INTERVAL '7 days';
