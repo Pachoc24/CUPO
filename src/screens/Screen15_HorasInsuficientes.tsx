@@ -155,7 +155,7 @@ export const Screen15_HorasInsuficientes: React.FC<ScreenProps> = ({
 
           {showRuleInfo && (
             <div className="mt-3 pt-3 border-t border-[#D3DFEE] text-[14px] leading-[20px] font-normal text-[#0A1E38] text-left animate-fadeIn">
-              La cuota asigna 2 h máximas al día y 6 h a la semana por estudiante.
+              {`La cuota asigna ${totalMin !== null ? fmtHoras(totalMin) : '30 h'} máximas por estudiante (límite semanal: ${perfil ? fmtHoras(perfil.cuotas.maxSemanaMinutos) : '30 h'}).`}
             </div>
           )}
         </Card>

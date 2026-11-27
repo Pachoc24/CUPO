@@ -25,6 +25,8 @@ export interface PerfilUsuarioResponse {
   horas_usadas_hoy_minutos: number;
   horas_restantes_hoy_minutos: number;
   cuotas: {
+    maxHoyMinutos: number;
+    maxSemanaMinutos: number;
     disponibleHoyMinutos: number;
     disponibleSemanaMinutos: number;
     usadoHoyMinutos: number;
@@ -121,8 +123,8 @@ export async function getUsuarioMe(): Promise<PerfilUsuarioResponse> {
   // Cuota del ciclo vigente (puede haber una fila por ciclo)
   const cuotas = Array.isArray(usuario.cuotas_usuario) ? usuario.cuotas_usuario : [usuario.cuotas_usuario];
   const cuota = cuotas.find((c: any) => c?.ciclo_academico === usuario.ciclo_academico_actual) ?? cuotas[0];
-  const maxHoy = cuota?.cuota_diaria_max_minutos ?? 120;
-  const maxSemana = cuota?.cuota_semanal_max_minutos ?? 360;
+  const maxHoy = cuota?.cuota_diaria_max_minutos ?? 1800;
+  const maxSemana = cuota?.cuota_semanal_max_minutos ?? 1800;
 
   // Si el reinicio programado (cron) aún no corrió, el consumo de un día/semana anterior no cuenta para hoy
   const hoy = fechaHoyLima();
@@ -146,6 +148,8 @@ export async function getUsuarioMe(): Promise<PerfilUsuarioResponse> {
     horas_usadas_hoy_minutos: usadoHoy,
     horas_restantes_hoy_minutos: horasRestantes,
     cuotas: {
+      maxHoyMinutos: maxHoy,
+      maxSemanaMinutos: maxSemana,
       disponibleHoyMinutos: horasRestantes,
       disponibleSemanaMinutos: Math.max(0, maxSemana - usadoSemana),
       usadoHoyMinutos: usadoHoy,

@@ -106,8 +106,8 @@ export const Screen11_MiUsoYCuota: React.FC<ScreenProps> = ({
   const minUsadosHoy = perfil?.cuotas.usadoHoyMinutos ?? 0;
   const minLibresSemana = perfil?.cuotas.disponibleSemanaMinutos ?? 0;
   const minUsadosSemana = perfil?.cuotas.usadoSemanaMinutos ?? 0;
-  const maxHoy = minLibresHoy + minUsadosHoy || 120;
-  const maxSemana = minLibresSemana + minUsadosSemana || 360;
+  const maxHoy = minLibresHoy + minUsadosHoy || 1800;
+  const maxSemana = minLibresSemana + minUsadosSemana || 1800;
   const faltasCount = sanciones?.faltasAcumuladas ?? 0;
   const ultimaLiberada = historial.find((h) => h.estado === 'LIBERADA' && h.minutosDevueltos > 0);
 
@@ -160,7 +160,7 @@ export const Screen11_MiUsoYCuota: React.FC<ScreenProps> = ({
               <div className="space-y-1">
                 <div className="flex items-center gap-1">
                   <span className="text-[14px] leading-[20px] font-normal text-[#475569]">
-                    Cuota de hoy (máximo 2 h)
+                    Cuota de hoy (máximo {formatoHoras(maxHoy)})
                   </span>
                   <HelpIconButton label="Cuota de hoy" onClick={() => onOpenHelp('cuota')} />
                 </div>
@@ -209,7 +209,7 @@ export const Screen11_MiUsoYCuota: React.FC<ScreenProps> = ({
             <div className="flex items-start justify-between gap-2">
               <div className="space-y-2">
                 <span className="block text-[14px] leading-[20px] font-normal text-[#475569]">
-                  Cuota semanal (máximo 6 h)
+                  Cuota semanal (máximo {formatoHoras(maxSemana)})
                 </span>
                 <p className="text-[18px] leading-[24px] font-semibold text-[#0A1E38] tabular-nums">
                   {valor(minLibresSemana)} disponibles
@@ -227,7 +227,7 @@ export const Screen11_MiUsoYCuota: React.FC<ScreenProps> = ({
               </div>
               <div className="flex items-center justify-between text-[12px] leading-[16px] text-[#475569]">
                 <span>Consumido: {valor(minUsadosSemana)}</span>
-                <span>Límite semanal: 6 h</span>
+                <span>Límite semanal: {formatoHoras(maxSemana)}</span>
               </div>
             </div>
 

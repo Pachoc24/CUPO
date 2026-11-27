@@ -59,7 +59,7 @@ export const Screen04_ReservaConfirmada: React.FC<ScreenProps> = ({
     return h > 0 ? (m > 0 ? `${h} h ${m} min` : `${h} h`) : `${m} min`;
   };
   // Cuota realmente usada hoy según Supabase (no se redondea: 90 min ≠ 2 h)
-  const horasUsadas = usuario ? `${fmtHoras(usuario.horas_usadas_hoy_minutos)} de 2 h` : '…';
+  const horasUsadas = usuario ? `${fmtHoras(usuario.horas_usadas_hoy_minutos)} de ${fmtHoras(usuario.cuotas.maxHoyMinutos)}` : '…';
   const [ini, fin] = blockText.split(' a ');
   const limiteCheckIn = (() => {
     if (!ini || !/^\d{2}:\d{2}$/.test(ini)) return '';

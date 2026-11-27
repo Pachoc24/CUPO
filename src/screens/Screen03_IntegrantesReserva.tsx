@@ -320,19 +320,19 @@ export const Screen03_IntegrantesReserva: React.FC<ScreenProps> = ({
                 </h3>
                 <HelpIconButton label="Cuota de hoy" onClick={() => onOpenHelp('cuota')} />
               </div>
-              <StateBadge tone="info" label="2 h al día" />
+              <StateBadge tone="info" label={`${perfil ? formatHours(perfil.cuotas.maxHoyMinutos) : '…'} al día`} />
             </div>
 
             <div className="space-y-2">
               <div className="w-full h-2.5 rounded-full bg-[#E8F2FF] overflow-hidden">
                 <div
                   className="h-full bg-[#1557A0] rounded-full transition-all duration-300"
-                  style={{ width: `${Math.min(100, Math.round((blockMinutes / 120) * 100))}%` }}
+                  style={{ width: `${Math.min(100, Math.round((blockMinutes / (perfil?.cuotas.maxHoyMinutos || 1800)) * 100))}%` }}
                 />
               </div>
               <div className="flex items-center justify-between text-[12px] leading-[16px] text-[#475569] tabular-nums">
                 <span>
-                  Antes de reservar: {availableToday === null ? '…' : formatHours(availableToday)} de 2 h libres
+                  Antes de reservar: {availableToday === null ? '…' : formatHours(availableToday)} de {perfil ? formatHours(perfil.cuotas.maxHoyMinutos) : '…'} libres
                 </span>
                 <span className="font-semibold text-[#1557A0]">Descuenta {hoursUsed}</span>
               </div>

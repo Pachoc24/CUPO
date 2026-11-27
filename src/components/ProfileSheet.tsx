@@ -54,8 +54,8 @@ export const ProfileSheet: React.FC<ProfileSheetProps> = ({
     return h > 0 ? (m > 0 ? `${h} h ${m} min` : `${h} h`) : `${m} min`;
   };
   const correoPucp = perfil?.correoPucp || 'Cargando tu cuenta…';
-  const cuotaHoyTexto = perfil ? `${fmt(perfil.cuotas.disponibleHoyMinutos)} de 2 h` : '…';
-  const cuotaSemanaTexto = perfil ? `${fmt(perfil.cuotas.disponibleSemanaMinutos)} de 6 h` : '…';
+  const cuotaHoyTexto = perfil ? `${fmt(perfil.cuotas.disponibleHoyMinutos)} de ${fmt(perfil.cuotas.maxHoyMinutos)}` : '…';
+  const cuotaSemanaTexto = perfil ? `${fmt(perfil.cuotas.disponibleSemanaMinutos)} de ${fmt(perfil.cuotas.maxSemanaMinutos)}` : '…';
   const faltasLabel = sanciones ? `${sanciones.faltasAcumuladas} de 3 en el ciclo` : '… de 3 en el ciclo';
 
   return (

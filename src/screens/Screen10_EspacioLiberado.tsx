@@ -116,12 +116,12 @@ export const Screen10_EspacioLiberado: React.FC<ScreenProps> = ({
               {
                 icon: 'check_circle',
                 label: 'Cuota libre hoy',
-                value: usuario ? `${fmtMin(usuario.cuotas.disponibleHoyMinutos)} de 2 h` : '…',
+                value: usuario ? `${fmtMin(usuario.cuotas.disponibleHoyMinutos)} de ${fmtMin(usuario.cuotas.maxHoyMinutos)}` : '…',
               },
               {
                 icon: 'calendar_today',
                 label: 'Cuota libre esta semana',
-                value: usuario ? `${fmtMin(usuario.cuotas.disponibleSemanaMinutos)} de 6 h` : '…',
+                value: usuario ? `${fmtMin(usuario.cuotas.disponibleSemanaMinutos)} de ${fmtMin(usuario.cuotas.maxSemanaMinutos)}` : '…',
               },
             ]}
           />

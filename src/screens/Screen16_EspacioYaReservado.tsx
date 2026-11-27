@@ -77,7 +77,7 @@ export const Screen16_EspacioYaReservado: React.FC<ScreenProps> = ({
     return h > 0 ? (m > 0 ? `${h} h ${m} min` : `${h} h`) : `${m} min`;
   };
   // El 409 no debita cuota: se muestra el saldo real vigente
-  const cuotaIntacta = usuario ? `${fmtHoras(usuario.horas_restantes_hoy_minutos)} de 2 h intactas` : '…';
+  const cuotaIntacta = usuario ? `${fmtHoras(usuario.horas_restantes_hoy_minutos)} de ${fmtHoras(usuario.cuotas.maxHoyMinutos)} intactas` : '…';
 
   return (
     <div className="flex-1 flex flex-col bg-[#F3F6FA] text-[#0A1E38]">

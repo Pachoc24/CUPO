@@ -15,7 +15,7 @@ const HELP_TOPICS: Record<
   },
   cuota: {
     title: 'Cuota de hoy',
-    body: 'Tienes hasta 2 horas al día y 6 horas a la semana para reservar cubículos. Si cancelas antes de hacer check-in, recuperas el 100 % sin falta. Si liberas el cubículo antes de que termine tu bloque, recuperas al instante los minutos que no usaste.',
+    body: 'Tienes hasta 30 horas a la semana (y hasta 30 horas al día dentro de ese total) para reservar cubículos. Si cancelas antes de hacer check-in, recuperas el 100 % sin falta. Si liberas el cubículo antes de que termine tu bloque, recuperas al instante los minutos que no usaste.',
   },
   codigo_grupo: {
     title: 'Código del grupo',
